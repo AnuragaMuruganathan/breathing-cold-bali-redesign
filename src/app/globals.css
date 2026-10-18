@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Desktop-width but short screens (e.g. 1366×768, 1536×864 laptops): tighten the closing CTA + footer so they share one screen */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 900px));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Desktop: the closing CTA band + footer split exactly one screen below the fixed 5rem header.
+   The footer takes ~45% (never less than its natural height); the band gets the rest. */
+@layer base {
+  html {
+    @variant lg {
+      --fill-h: calc(100svh - 5rem);
+      --footer-h: max(26rem, calc(var(--fill-h) * 0.45));
+    }
+    @variant short {
+      --footer-h: 23.5rem;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* BreathingCold brand tokens — taken from the original site + logo */
+@theme {
+  --color-navy: #0a3d62;
+  --color-navy-deep: #062a45;
+  --color-abyss: #041b2d;
+  --color-steel: #568ca8; /* logo line colour */
+  --color-mist: #c8d8e0; /* logo highlight */
+  --color-ice: #00c8f8;
+  --color-sand: #e8dcc2;
+  --color-sand-light: #f4eee2;
+  --color-shell: #faf7f1;
+  --color-ink: #1d2a33;
+  --color-ink-soft: #4b5a66;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-breath: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  :root {
+    /* Same side gutter as .container-x */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+    /* Distance from a full-width section's edge to the container's content edge (resolved against the nearest @container) */
+    --edge: max(var(--gutter), calc((100cqw - 88rem) / 2 + var(--gutter)));
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+  body {
+    background: var(--color-shell);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 200;
+    text-wrap: balance;
+    letter-spacing: 0.02em;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-ice); color: var(--color-abyss); }
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Logo-style display type: thin, uppercase, widely tracked */
+  .display {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    line-height: 1.08;
+  }
+  .heading {
+    font-weight: 200;
+    letter-spacing: 0.04em;
+    line-height: 1.12;
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);
+  }
+  .heading-sm {
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  }
+  .lead {
+    font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .tracked {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+    font-size: 0.72rem;
+  }
+  .section {
+    padding-block: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+  }
+  .container-x {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  /* Adjacent sections sharing a tone read as one band: shrink the doubled gap, but keep sections visibly apart */
+  .section.tone-light + .section.tone-light,
+  .section.tone-sand + .section.tone-sand,
+  .section.tone-navy + .section.tone-navy { padding-top: clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+  /* The footer is its own dark band: the last section before it needs only a short run-out */
+  main > .section:last-child,
+  main > div > .section:last-child { padding-bottom: clamp(1.25rem, 0.75rem + 1.5vw, 2rem); }
+  .tone-light { background: var(--color-shell); color: var(--color-ink); }
+  .tone-sand { background: var(--color-sand-light); color: var(--color-ink); }
+  .tone-navy { background: var(--color-navy); color: #fff; }
+  .tone-navy .muted { color: color-mix(in oklab, white 72%, transparent); }
+  .muted { color: var(--color-ink-soft); }
+
+  .prose-bc { font-size: 1.075rem; line-height: 1.8; font-weight: 400; color: var(--color-ink); }
+  @media (width >= 64rem) { .prose-bc { font-size: 1.125rem; } }
+  .prose-bc h1 { display: none; } /* imported posts sometimes repeat the title */
+  .prose-bc hr { border: 0; height: 1px; background: color-mix(in oklab, var(--color-navy) 18%, transparent); margin: 2.4rem 0; }
+  .prose-bc h2 { font-size: 1.9rem; font-weight: 300; margin: 2.4rem 0 0.8rem; color: var(--color-navy); }
+  .prose-bc h3 { font-size: 1.4rem; font-weight: 400; margin: 2rem 0 0.6rem; color: var(--color-navy); }
+  .prose-bc h4 { font-size: 1.15rem; font-weight: 500; margin: 1.6rem 0 0.5rem; }
+  .prose-bc p { margin: 0 0 1.1rem; text-wrap: wrap; }
+  .prose-bc ul, .prose-bc ol { margin: 0 0 1.2rem 1.25rem; }
+  .prose-bc ul { list-style: disc; }
+  .prose-bc ol { list-style: decimal; }
+  .prose-bc li { margin: 0.3rem 0; }
+  .prose-bc a { overflow-wrap: anywhere; color: var(--color-navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-steel); }
+  .prose-bc strong { font-weight: 600; }
+  .prose-bc img { border-radius: 1rem; margin: 1.6rem 0; height: auto; max-width: 100%; }
+  .prose-bc blockquote { border-left: 2px solid var(--color-ice); padding-left: 1.2rem; font-style: italic; color: var(--color-ink-soft); }
+  .prose-bc iframe { width: 100%; aspect-ratio: 16/9; height: auto; border-radius: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

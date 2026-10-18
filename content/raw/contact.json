@@ -1,0 +1,97 @@
+{
+ "slug": "contact",
+ "title": "Contact - BreathingCold",
+ "desc": "",
+ "images": [
+  "/images/202101-dsc05296-min-min.jpg",
+  "/images/202012-logo-web2.png",
+  "/images/202301-untitled-350-100-px1.png",
+  "/images/202602-breathingcoldbali-alex-tsuk-facilitator-training-teacher-training-breathwork-training-transformation-2021-julien-l.-balmer-all-rights-reserved.webp",
+  "/images/202505-copy-of-dsc01671.jpg",
+  "/images/202303-ibf-1.png",
+  "/images/202509-0407c5a6-0a5d-40d3-b6cc-66d7a368112c.png",
+  "/images/202603-breatwork-school-certified-by-the-global-professional-breathwork-breathingcold-bali.webp",
+  "/images/202505-icons-wa-white-on-light-blue.png",
+  "/images/202505-icons-mail-white-on-light-blue.png",
+  "/images/202505-icons-fb-white-on-light-blue.png",
+  "/images/202505-icons-yt-white-on-light-blue.png",
+  "/images/202505-icons-ig-white-on-light-blue.png"
+ ],
+ "videos": [],
+ "faq": [],
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "Contact form"
+  },
+  {
+   "t": "p",
+   "text": "By registering, I agree to receive newsletters and communications from BreathingCold. I can unsubscribe at any time."
+  },
+  {
+   "t": "h4",
+   "text": "Thank you!"
+  },
+  {
+   "t": "p",
+   "text": "I will get back to you as soon as possible! - Alex."
+  },
+  {
+   "t": "h2",
+   "text": "\"I will show you a path of transformation, so that you can change the life of others\""
+  },
+  {
+   "t": "h1",
+   "text": "Contact"
+  },
+  {
+   "t": "li",
+   "text": "Mastery Fully Certified Breathwork Facilitator Training – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Fully Certified Breathwork Facilitator Training – Online"
+  },
+  {
+   "t": "li",
+   "text": "Online Trainings Fully Certified Breathwork Facilitator Training"
+  },
+  {
+   "t": "li",
+   "text": "Essential 11 Week Course"
+  },
+  {
+   "t": "li",
+   "text": "Experiences Private Retreat"
+  },
+  {
+   "t": "li",
+   "text": "Nov 8/9 – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Dec 12 – Paris"
+  },
+  {
+   "t": "li",
+   "text": "Feb 20/27 – Bali (Francais)"
+  },
+  {
+   "t": "li",
+   "text": "About"
+  },
+  {
+   "t": "li",
+   "text": "Contact"
+  },
+  {
+   "t": "li",
+   "text": "Home"
+  },
+  {
+   "t": "a",
+   "href": "https://join.chat/en/powered/?utm_medium=widget&#038;utm_source=breathingcoldbali.com",
+   "text": "Powered by Joinchat"
+  }
+ ]
+}

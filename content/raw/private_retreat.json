@@ -1,0 +1,546 @@
+{
+ "slug": "private_retreat",
+ "title": "Private Retreat Holistic Healing | 1:1 Deep Inner Work Coaching",
+ "desc": "Tired of the same cycles? The Breathingcold Private Retreat is a one-on-one immersive experience designed for those who feel the call for deep, personal work",
+ "images": [
+  "/images/202505-copy-of-copy-of-dsc09478.jpg",
+  "/images/202012-logo-web2.png",
+  "/images/202301-untitled-350-100-px1.png",
+  "/images/202601-fallback-image-group-reatreats-breathingcold-bali.jpeg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_0ca14e62ce2534847f86c5170f79164d.jpg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_947d096d526690a0e4948f04513c8b85.jpg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_a4576e7d3b5fa4eb7417744e6dcc1991.jpg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_d2aa1f53fb2f92e1561f5a488ea94c30.jpg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_00da4f875047184a920da018d31d8ede.jpg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_a88a146b217aed95101c52229022bfa2.jpg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_ae1bdd94edebd9f845e3e4452857e5f9.jpg",
+  "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_168f227163c8ade0aead1b12206177c4.jpg",
+  "/images/202512-whatsapp-image-2022-11-29-at-14.53.09.jpeg",
+  "/images/202605-the-breath-icon-for-breathingcold.png",
+  "/images/202605-the-icebath-icon-of-tub-with-cubes-and-cool-air-above-it.png",
+  "/images/202605-leading-with-heart.png",
+  "/images/202605-reset-and-return-icon-of-head-with-brain.png",
+  "/images/202506-2-1.png",
+  "/images/202506-3-1.png",
+  "/images/202506-1-1.png",
+  "/images/202606-river-in-bali-for-breathingcold-bali.jpeg",
+  "/images/202303-ibf-1.png",
+  "/images/202509-0407c5a6-0a5d-40d3-b6cc-66d7a368112c.png",
+  "/images/202603-breatwork-school-certified-by-the-global-professional-breathwork-breathingcold-bali.webp",
+  "/images/202505-icons-wa-white-on-light-blue.png",
+  "/images/202505-icons-mail-white-on-light-blue.png",
+  "/images/202505-icons-fb-white-on-light-blue.png",
+  "/images/202505-icons-yt-white-on-light-blue.png",
+  "/images/202505-icons-ig-white-on-light-blue.png"
+ ],
+ "videos": [],
+ "faq": [],
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "The Private 1:1 Holistic Healing Retreat: Trauma Release & Deep Inner Work"
+  },
+  {
+   "t": "a",
+   "href": "#connect-us",
+   "text": "Book your spot"
+  },
+  {
+   "t": "h2",
+   "text": "Breath Works. Ice Bath Works. Connection Heals."
+  },
+  {
+   "t": "p",
+   "text": "This is not a program you fit into. This is a space built entirely around you."
+  },
+  {
+   "t": "h3",
+   "text": "Stop Running: Embrace Self-Acceptance Coaching with a Private Guide."
+  },
+  {
+   "t": "a",
+   "href": "https://search.google.com/local/reviews?placeid=ChIJPZIazH890i0R5aUvkyRN-eE",
+   "text": "Breathingcold"
+  },
+  {
+   "t": "a",
+   "href": "https://search.google.com/local/writereview?placeid=ChIJPZIazH890i0R5aUvkyRN-eE",
+   "text": "review us on"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/117837987598951182318/reviews",
+   "text": "Haya"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/111611334897152843795/reviews",
+   "text": "Sandra Wouters"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/118031865800613809790/reviews",
+   "text": "Margaux"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/115672625837812366396/reviews",
+   "text": "Jason"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/116078197045112164944/reviews",
+   "text": "Charly Murat"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/105698446105016103452/reviews",
+   "text": "Shrey Gupta"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/101135537145644444466/reviews",
+   "text": "Sirisha Gondi"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/114558575207652080004/reviews",
+   "text": "Dave Morris"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/103546889589405287640/reviews",
+   "text": "Rahul Kumar"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/110394065173592609328/reviews",
+   "text": "loz taylor"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_0ca14e62ce2534847f86c5170f79164d.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_947d096d526690a0e4948f04513c8b85.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_a4576e7d3b5fa4eb7417744e6dcc1991.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_d2aa1f53fb2f92e1561f5a488ea94c30.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_00da4f875047184a920da018d31d8ede.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/117533479553532122831/reviews",
+   "text": "Jane Brown"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/110293216031684309487/reviews",
+   "text": "Basak Aytekin"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_a88a146b217aed95101c52229022bfa2.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/114353607080802109129/reviews",
+   "text": "X B"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/116750323854731700234/reviews",
+   "text": "Payal Vani"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/109017323479254882924/reviews",
+   "text": "Johnny Hansom"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/103315328300677532362/reviews",
+   "text": "Mila"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_ae1bdd94edebd9f845e3e4452857e5f9.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/114497526789502899490/reviews",
+   "text": "Jared Goldstein"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/110385722959340099311/reviews",
+   "text": "Barkha Agarwal"
+  },
+  {
+   "t": "img",
+   "src": "/images/202510-chijpziazh890i0r5auvkyrn-ee_img_168f227163c8ade0aead1b12206177c4.jpg",
+   "alt": "Photo from customer review"
+  },
+  {
+   "t": "a",
+   "href": "https://www.google.com/maps/contrib/109007540781177352562/reviews",
+   "text": "Aurélie D."
+  },
+  {
+   "t": "h3",
+   "text": "The Private Breathingcold Retreat is a one-on-one immersive experience designed for those who feel the call for deep, personal work — held in absolute authenticity, presence, and attunement."
+  },
+  {
+   "t": "h3",
+   "text": "What is Shadow Work Coaching? Unpacking the Good and the Ugly"
+  },
+  {
+   "t": "p",
+   "text": "For a few days, everything slows down. There is no group to adapt to. No pace to follow. No role to perform."
+  },
+  {
+   "t": "p",
+   "text": "Only a carefully held container where your nervous system can soften, your body can speak, and what's been held inside finally has space to move."
+  },
+  {
+   "t": "p",
+   "text": "So what are you breathing for?"
+  },
+  {
+   "t": "h2",
+   "text": "What makes this experience different"
+  },
+  {
+   "t": "p",
+   "text": "This retreat is guided moment by moment, based on your needs, your history, your capacity, and your intention."
+  },
+  {
+   "t": "p",
+   "text": "Nothing is forced. Nothing is rushed."
+  },
+  {
+   "t": "p",
+   "text": "Together, we work with:"
+  },
+  {
+   "t": "li",
+   "text": "Conscious Breathwork"
+  },
+  {
+   "t": "li",
+   "text": "Appreciating your wounded parts and integrating them"
+  },
+  {
+   "t": "li",
+   "text": "Rewiring your brain and getting a new mindset."
+  },
+  {
+   "t": "li",
+   "text": "Somatic and nervous system regulation"
+  },
+  {
+   "t": "li",
+   "text": "Emotional release and integration"
+  },
+  {
+   "t": "li",
+   "text": "Presence, and deep caring listening"
+  },
+  {
+   "t": "li",
+   "text": "Remembering the joy of being fully alive"
+  },
+  {
+   "t": "img",
+   "src": "/images/202512-whatsapp-image-2022-11-29-at-14.53.09.jpeg",
+   "alt": "Image"
+  },
+  {
+   "t": "h4",
+   "text": "WHAT YOU WILL EXPERIENCE"
+  },
+  {
+   "t": "img",
+   "src": "/images/202605-the-breath-icon-for-breathingcold.png",
+   "alt": "The breath icon for breathingcold"
+  },
+  {
+   "t": "h4",
+   "text": "THE BREATH OF LIFE"
+  },
+  {
+   "t": "p",
+   "text": "Daily guided Breathwork journey s to unlock emotion and clarity. A genuine healing experience. You'll learn a variety of breathing techniques to shift your state, regulate your nervous system, and change your relationship with stress."
+  },
+  {
+   "t": "img",
+   "src": "/images/202605-the-icebath-icon-of-tub-with-cubes-and-cool-air-above-it.png",
+   "alt": "The icebath icon of tub with cubes and cool air above it"
+  },
+  {
+   "t": "h4",
+   "text": "COLD PLUNGE THERAPY"
+  },
+  {
+   "t": "p",
+   "text": "We use Ice Bath in an original and trauma-aware way —not to push, but to gently invite what's been held inside to come to the surface. When held in safety and presence, the cold becomes a portal for releasing repressed emotions, stored trauma, and somatic tension that the body has carried for too long."
+  },
+  {
+   "t": "img",
+   "src": "/images/202605-leading-with-heart.png",
+   "alt": "Icon of two hand holding a heart"
+  },
+  {
+   "t": "h4",
+   "text": "HEARTFELT CONNECTION"
+  },
+  {
+   "t": "p",
+   "text": "Transformation doesn't end when the breath settles or the ice melts - it begins to root when we bring our inner shifts into honest, human connection. Authentic Relating and Circling invite us to slow down, reflect, and be truly seen. We heal not only alone, but together."
+  },
+  {
+   "t": "h5",
+   "text": "EMBODIED MOVEMENT & SOMATIC PRACTICES"
+  },
+  {
+   "t": "p",
+   "text": "Anchor the transformation in your body - Growth isn't just a mental process — it must be lived and felt through the body. That's why we weave embodied movement and somatic practices throughout the retreat: to help you integrate change at the cellular level , not just as a concept. Through intentional movement, shaking, sound, intuitive dance, and guided somatic awareness, you'll learn how to process emotions, regulate your nervous system , and come home to yourself."
+  },
+  {
+   "t": "img",
+   "src": "/images/202605-reset-and-return-icon-of-head-with-brain.png",
+   "alt": "Reset and return icon of head with brain"
+  },
+  {
+   "t": "h5",
+   "text": "THIS IS A RETREAT. A RESET. A RETURN"
+  },
+  {
+   "t": "p",
+   "text": "Back to your body. Back to presence. Back to your truth."
+  },
+  {
+   "t": "h5",
+   "text": "What The Participants Say"
+  },
+  {
+   "t": "p",
+   "text": "NOW I KNOW HOW TO CONTROL MY TRAUMA!"
+  },
+  {
+   "t": "p",
+   "text": "OMG, what a retreat! Taking this decision was one of the best thing I did for myself. I feel like a new person now. Relationship with my partner has improved tremendously. I feel more powerful, confident, centered and happy! I cannot thank you enough, Alex. Highly recommend!! Hika"
+  },
+  {
+   "t": "p",
+   "text": "LIFE CHANGING !"
+  },
+  {
+   "t": "p",
+   "text": "What three months of classical in-clinic therapy couldn't do, Alex did within just FIVE DAYS: The first day I arrived (back) in my body; the second day, thanks to a phenomenal Breathwork exercise, I went on an imaginary walk to see the sights of this newly discovered self. By the help of Alex I rediscovered an emotional sense of curiosity and joy within myself, a lust for life, that was long gone. I came to understand what breathing ACTUALLY means and that I am only human after all… All of that created a great relief, a deep sense of \"enoughness\" and an opportunity to surrender and let go for good. No matter where in your personal journey you are and what you are dealing with, Alex will create an open space and a canvas for you to be filled with answers stemming directly from your heart. At some point in my journey I will come back to this magical place that gave me so much. Thank you. Jan Berndt"
+  },
+  {
+   "t": "a",
+   "href": "https://www.youtube.com/watch?v=9mEkgQhDahk&amp;list=PLbU4iNfYVb0uK5BhubNuKZkPx8DNIDFrS",
+   "text": "WATCH more testimonials"
+  },
+  {
+   "t": "p",
+   "text": "AMAZING!"
+  },
+  {
+   "t": "p",
+   "text": "Alex's program works. The program compels you to look deep inside yourself and confront whatever fears, challenges, self-limiters you subconsciously have in place. The realisation of just how powerful the mind is is amazing. I'm a much better person for having participated in it. Ben"
+  },
+  {
+   "t": "p",
+   "text": "A DIFFERENT LEVEL OF UNDERSTANDING"
+  },
+  {
+   "t": "p",
+   "text": "I have done lots of therapy in my life and am so thankful for this experience. It was different compared to what I usually do. That felt uncomfortable, but in a safe place and with Alex as such an amazing and knowledgeable facilitator, that is really where magic happens. This morning, the day after, I can feel that there has shifted something inside myself. Time to keep on going with that flow and create new habits. Today is going to be the best day of my life, tomorrow too! Nikki Geelen"
+  },
+  {
+   "t": "a",
+   "href": "https://g.co/kgs/3N6mDG",
+   "text": "Read more testimonials"
+  },
+  {
+   "t": "p",
+   "text": "LIFE CHANGING"
+  },
+  {
+   "t": "p",
+   "text": "Absolutely incredible experience! Alex is an exceptional breathwork facilitator. His sessions are deep, safe, and truly transformative. From the very first moment, I felt welcomed, seen, and fully supported. His calm presence, knowledge, and the way he holds space make BreathingColdBali a truly special place. I leave every session with more clarity, lightness, and connection to myself. Thank you for these powerful experiences — I will definitely be back! Angelo"
+  },
+  {
+   "t": "p",
+   "text": "SIGN UP!"
+  },
+  {
+   "t": "p",
+   "text": "Wow, I am beyond happy to have participated in this retreat. Alex held such a safe space for me to be vulnerable and also was vulnerable himself. He gave me the tools to find my own answers and reminded me to follow my own heart. I can't recommend working with Alex enough. He is a humble master of breath and the empathy he feels for his students is as apparent as ice is cold. Sign up! Kaz Murata"
+  },
+  {
+   "t": "h4",
+   "text": "A space of safety above all"
+  },
+  {
+   "t": "p",
+   "text": "Transformation only happens when the body feels safe."
+  },
+  {
+   "t": "p",
+   "text": "This retreat is grounded in:"
+  },
+  {
+   "t": "li",
+   "text": "Trauma-informed facilitation"
+  },
+  {
+   "t": "li",
+   "text": "Precise nervous system attunement"
+  },
+  {
+   "t": "li",
+   "text": "Clear boundaries and consent"
+  },
+  {
+   "t": "li",
+   "text": "Deep respect for your pace and experience"
+  },
+  {
+   "t": "p",
+   "text": "You are never pushed. You are never \"worked on.\" You are met."
+  },
+  {
+   "t": "h4",
+   "text": "Who this retreat is for"
+  },
+  {
+   "t": "p",
+   "text": "This experience is for you if:"
+  },
+  {
+   "t": "li",
+   "text": "You feel stuck despite having done a lot of personal work"
+  },
+  {
+   "t": "li",
+   "text": "You carry stress, emotional weight, or unprocessed experiences"
+  },
+  {
+   "t": "li",
+   "text": "You're a leader, facilitator, or sensitive individual who needs a space to be held"
+  },
+  {
+   "t": "li",
+   "text": "You feel called to reconnect with your body, intuition, and aliveness"
+  },
+  {
+   "t": "li",
+   "text": "You want depth, clarity, and integration — not another technique"
+  },
+  {
+   "t": "h3",
+   "text": "PRICE"
+  },
+  {
+   "t": "p",
+   "text": "“There is no more profitable investment than investing in yourself...It is the true way to improve yourself to be the best version of you and lets you be able to best serve those around you.”"
+  },
+  {
+   "t": "p",
+   "text": "― Roy T. Bennett, The Light in the Heart"
+  },
+  {
+   "t": "p",
+   "text": "Private retreat is tailored to your needs."
+  },
+  {
+   "t": "p",
+   "text": "Half day rate (3h): US$ 485"
+  },
+  {
+   "t": "p",
+   "text": "50% non-refundable deposit required to confirm attendance . Accommodation not included."
+  },
+  {
+   "t": "h6",
+   "text": "Why this Experience, Why Now?"
+  },
+  {
+   "t": "p",
+   "text": "If something in you is ready to be met — fully, safely, and without performance — this private retreat may be exactly what you've been waiting for."
+  },
+  {
+   "t": "p",
+   "text": "This is not about fixing you. It's about creating the conditions where your system remembers how to heal."
+  },
+  {
+   "t": "li",
+   "text": "Mastery Fully Certified Breathwork Facilitator Training – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Fully Certified Breathwork Facilitator Training – Online"
+  },
+  {
+   "t": "li",
+   "text": "Online Trainings Fully Certified Breathwork Facilitator Training"
+  },
+  {
+   "t": "li",
+   "text": "Essential 11 Week Course"
+  },
+  {
+   "t": "li",
+   "text": "Experiences Private Retreat"
+  },
+  {
+   "t": "li",
+   "text": "Nov 8/9 – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Dec 12 – Paris"
+  },
+  {
+   "t": "li",
+   "text": "Feb 20/27 – Bali (Francais)"
+  },
+  {
+   "t": "li",
+   "text": "About"
+  },
+  {
+   "t": "li",
+   "text": "Contact"
+  },
+  {
+   "t": "li",
+   "text": "Home"
+  },
+  {
+   "t": "a",
+   "href": "https://join.chat/en/powered/?utm_medium=widget&#038;utm_source=breathingcoldbali.com",
+   "text": "Powered by Joinchat"
+  }
+ ]
+}

@@ -1,0 +1,658 @@
+{
+ "slug": "graduates",
+ "title": "Graduates - BreathingCold",
+ "desc": "Get connected with breathing cold facilitators around the globe and schedule a session with them",
+ "images": [
+  "/images/202101-dsc05296-min-min.jpg",
+  "/images/202012-logo-web2.png",
+  "/images/202301-untitled-350-100-px1.png",
+  "/images/202505-copy-of-copy-of-dsc00708.jpg",
+  "/images/202506-4.png",
+  "/images/202505-dscf4972-tiphaine-d.jpg",
+  "/images/202506-diego.jpeg",
+  "/images/202506-gobind.jpeg",
+  "/images/202505-inge-june-24-27-ingeborg-netjes.jpeg",
+  "/images/202505-img_3935-katya.jpeg",
+  "/images/202506-3.png",
+  "/images/202505-mtv00536-2-shashank-lalwani.jpg",
+  "/images/202505-taj3-yoga-with-yuktiness.png",
+  "/images/202505-img_5221-carl-sokkar.jpeg",
+  "/images/202506-1.png",
+  "/images/202506-1-2.png",
+  "/images/202505-alexa-4-alexa-sparkks.jpeg",
+  "/images/202506-amy.jpeg",
+  "/images/202606-untitled-design-21.png",
+  "/images/202606-untitled-design-22.png",
+  "/images/202506-nona-2.png",
+  "/images/202506-square-profile-for-website-carson-carbery.png",
+  "/images/202506-nona-5.png",
+  "/images/202505-img_8626-elin-wahlstrom.jpeg",
+  "/images/202506-1-5.png",
+  "/images/202506-2-5.png",
+  "/images/202505-a6408616-judith-van-laarhoven.jpg",
+  "/images/202505-img_8959-laura-burmeister.png",
+  "/images/202506-3-2.png",
+  "/images/202506-nona.png",
+  "/images/202506-1-4.png",
+  "/images/202506-2.png",
+  "/images/202506-2-2.png",
+  "/images/202505-dscf2944-alina-suplacean.jpg",
+  "/images/202505-09_2024_tamaradrexler_01087-2-tamara-drexler.jpg",
+  "/images/202505-img_4709-tiffany-rauber.jpeg",
+  "/images/202508-nona-6.png",
+  "/images/202505-img-20250429-wa0027-dave-pastanella.jpg",
+  "/images/202505-3f43fc4c-ae08-4291-821a-6e3f2d891294-pashneet-kaur.jpeg",
+  "/images/202506-nona-3.png",
+  "/images/202506-2-4.png",
+  "/images/202505-img_7596-lauren-watkins.jpeg",
+  "/images/202606-untitled-design-23.png",
+  "/images/202506-carla.jpeg",
+  "/images/202506-paula.jpeg",
+  "/images/202506-nona-4.png",
+  "/images/202506-untitled-design-3.png",
+  "/images/202505-psx_20190608_142327-elisa-ice.jpg",
+  "/images/202506-eli.jpeg",
+  "/images/202506-sandra.jpeg",
+  "/images/202303-ibf-1.png",
+  "/images/202509-0407c5a6-0a5d-40d3-b6cc-66d7a368112c.png",
+  "/images/202603-breatwork-school-certified-by-the-global-professional-breathwork-breathingcold-bali.webp",
+  "/images/202505-icons-wa-white-on-light-blue.png",
+  "/images/202505-icons-mail-white-on-light-blue.png",
+  "/images/202505-icons-fb-white-on-light-blue.png",
+  "/images/202505-icons-yt-white-on-light-blue.png",
+  "/images/202505-icons-ig-white-on-light-blue.png"
+ ],
+ "videos": [],
+ "faq": [],
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "GRADUATES"
+  },
+  {
+   "t": "h3",
+   "text": "Cristina Chirita"
+  },
+  {
+   "t": "p",
+   "text": "Sacred Breath Journeys: Group & Solo Paths"
+  },
+  {
+   "t": "li",
+   "text": "Gili Trawangan, Indonesia"
+  },
+  {
+   "t": "h3",
+   "text": "Deraison Tiphaine"
+  },
+  {
+   "t": "p",
+   "text": "Yoga- sharing circle - breathwork"
+  },
+  {
+   "t": "li",
+   "text": "Canggu, Bali"
+  },
+  {
+   "t": "h3",
+   "text": "Diëgo Pauel"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork, Ice Bath"
+  },
+  {
+   "t": "h3",
+   "text": "Gobind Vashdev"
+  },
+  {
+   "t": "p",
+   "text": "Dozens of years in Indonesia spreading knowledge about healing trauma. •"
+  },
+  {
+   "t": "li",
+   "text": "Jakarta, Indonesia"
+  },
+  {
+   "t": "h3",
+   "text": "Ingeborg Leonoor"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork and Reiki sessions, 1:1 or in circle"
+  },
+  {
+   "t": "li",
+   "text": "Lombok, Indonesia"
+  },
+  {
+   "t": "h3",
+   "text": "Katya Melnikova"
+  },
+  {
+   "t": "p",
+   "text": "Therapeutic Yoga & Breathwork, Women’s Gatherings and Day Retreats"
+  },
+  {
+   "t": "li",
+   "text": "Singapore"
+  },
+  {
+   "t": "h3",
+   "text": "Miroslav Machacek"
+  },
+  {
+   "t": "p",
+   "text": "Mirakuru Method: Breath & Ice Mastery"
+  },
+  {
+   "t": "li",
+   "text": "Da Nang, Vietnam"
+  },
+  {
+   "t": "h3",
+   "text": "Shashank Lalwani"
+  },
+  {
+   "t": "p",
+   "text": "Mindful Movements, Breathwork, Ice Bath, Authentic Relating, Sound healing, Expressive arts , Music therapy"
+  },
+  {
+   "t": "li",
+   "text": "Pune, India"
+  },
+  {
+   "t": "h3",
+   "text": "Yukti Raj Kishore"
+  },
+  {
+   "t": "p",
+   "text": "Yoga, Pranayam, Nirvana Fitness, Flow Coaching, Chakra Healing, Breathwork, Ice Bath, Authentic Relating, Chakra Practices"
+  },
+  {
+   "t": "li",
+   "text": "Bangalore, India"
+  },
+  {
+   "t": "h3",
+   "text": "Carl Sokkar"
+  },
+  {
+   "t": "p",
+   "text": "1:1 and group Breathwork, and transformational workshops (breath, ice, connection)."
+  },
+  {
+   "t": "li",
+   "text": "Sydney, Australia"
+  },
+  {
+   "t": "h3",
+   "text": "Corrielle (Coz) Brown"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork, Reiki, Crystal & Sound Healing, Soul Regression, Crystal Dreaming, Authentic Relating & ice"
+  },
+  {
+   "t": "li",
+   "text": "Perth, Australia"
+  },
+  {
+   "t": "h3",
+   "text": "Meitty Curtain"
+  },
+  {
+   "t": "p",
+   "text": "I hold space for your journey – past, present, and future."
+  },
+  {
+   "t": "li",
+   "text": "Bentleigh East, Australia"
+  },
+  {
+   "t": "h3",
+   "text": "Alexa Sparkks"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork"
+  },
+  {
+   "t": "li",
+   "text": "Belgium, France"
+  },
+  {
+   "t": "h3",
+   "text": "Amy Morgan"
+  },
+  {
+   "t": "p",
+   "text": "Helping women become their authentic self ✨ Breathwork, Somatic embodiment, Business Coaching & Retreats"
+  },
+  {
+   "t": "li",
+   "text": "Poole, England"
+  },
+  {
+   "t": "h3",
+   "text": "Andrea Anastasiu"
+  },
+  {
+   "t": "p",
+   "text": "Reconnect to your true self | Breathwork, Meditation & Somatic Healing"
+  },
+  {
+   "t": "li",
+   "text": "Frankfurt am Main, Germany"
+  },
+  {
+   "t": "h3",
+   "text": "Angelo Lindenfeld"
+  },
+  {
+   "t": "p",
+   "text": "From performance mode into inner safety through breathwork"
+  },
+  {
+   "t": "h3",
+   "text": "Aysun Coskun"
+  },
+  {
+   "t": "p",
+   "text": "Holistic Ayurveda and breathwork for individuals and groups"
+  },
+  {
+   "t": "li",
+   "text": "Zürich, Switzerland"
+  },
+  {
+   "t": "h3",
+   "text": "Carson"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork, Cacao Ceremony, Authentic Relating, Ice Bath"
+  },
+  {
+   "t": "li",
+   "text": "Canterbury, United Kingdom"
+  },
+  {
+   "t": "h3",
+   "text": "Chanel Deuring"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork, community building, events and retreats"
+  },
+  {
+   "t": "li",
+   "text": "⁠Faro & Lisbon, Portugal"
+  },
+  {
+   "t": "h3",
+   "text": "Elin Wahlström Jardh"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork sessions & workshop + retreats"
+  },
+  {
+   "t": "li",
+   "text": "Stockholm, Sweden"
+  },
+  {
+   "t": "h3",
+   "text": "Emma Gillis"
+  },
+  {
+   "t": "p",
+   "text": "Conscious Connected Breathwork for individuals and groups."
+  },
+  {
+   "t": "li",
+   "text": "Galway, Ireland"
+  },
+  {
+   "t": "h3",
+   "text": "Isabel Southgate"
+  },
+  {
+   "t": "p",
+   "text": "Helping you nourish your body through cultivating radical self love. Holistic Nutrition, Breathwork and Community"
+  },
+  {
+   "t": "li",
+   "text": "Bournemouth, United Kingdom"
+  },
+  {
+   "t": "h3",
+   "text": "Judith van Laarhoven"
+  },
+  {
+   "t": "p",
+   "text": "Coaching, Breathwork, Ice baths, Retreats, Access Bars"
+  },
+  {
+   "t": "li",
+   "text": "Amsterdam, Holland"
+  },
+  {
+   "t": "h3",
+   "text": "Laura Burmeister"
+  },
+  {
+   "t": "p",
+   "text": "1:1 breathwork and group breathwork sessions"
+  },
+  {
+   "t": "li",
+   "text": "Berlin, Germany"
+  },
+  {
+   "t": "h3",
+   "text": "Laura Di Cicco"
+  },
+  {
+   "t": "p",
+   "text": "Yoga classes, breathwork, ice bath and authentic relating"
+  },
+  {
+   "t": "li",
+   "text": "Perigueux, France"
+  },
+  {
+   "t": "h3",
+   "text": "Nona van Spaandonck"
+  },
+  {
+   "t": "p",
+   "text": "Online & offline kids play for adults | Breathwork | Creative workshops | Art"
+  },
+  {
+   "t": "li",
+   "text": "Leiden, Netherlands"
+  },
+  {
+   "t": "h3",
+   "text": "Shaya"
+  },
+  {
+   "t": "p",
+   "text": "\"Dive Deep - Breath - Reconnect - Heal 1:1 online Breathwork & Icebath in Person around the world\""
+  },
+  {
+   "t": "li",
+   "text": "Freiburg im Breisgau, Germany"
+  },
+  {
+   "t": "h3",
+   "text": "Stephanie Zwyssig"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork | Yoga | Ice Bath Facilitator | Mental & Transformation Coach"
+  },
+  {
+   "t": "h3",
+   "text": "Steve Whiteley"
+  },
+  {
+   "t": "p",
+   "text": "Guided conscious connected Breathwork to ease anxiety and support ADHD and nervous system regulation."
+  },
+  {
+   "t": "li",
+   "text": "London, UK"
+  },
+  {
+   "t": "h3",
+   "text": "Suplacean Alina"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork & ice bath facilitator, nutrition, naturopathy"
+  },
+  {
+   "t": "li",
+   "text": "Nottingham, United Kingdom"
+  },
+  {
+   "t": "h3",
+   "text": "Tamara Drexler"
+  },
+  {
+   "t": "p",
+   "text": "Psychotherapy meets Breathwork & Ice Baths"
+  },
+  {
+   "t": "li",
+   "text": "Passau, Germany"
+  },
+  {
+   "t": "h3",
+   "text": "Tiffany Rauber"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork and Ice Baths facilitation for groups and individuals + workshops and seminaries for companies."
+  },
+  {
+   "t": "li",
+   "text": "Paris, France"
+  },
+  {
+   "t": "h3",
+   "text": "Arpitaa Junneja"
+  },
+  {
+   "t": "p",
+   "text": "Ice Bath and Breathwork sessions, combined with Energy and Sound Healing"
+  },
+  {
+   "t": "li",
+   "text": "Delhi NCR, India"
+  },
+  {
+   "t": "h3",
+   "text": "Dave Pastanella"
+  },
+  {
+   "t": "p",
+   "text": "Transformative Coach, Mental Coach, Mentor, Breathwork, Ice bath and authentic relating facilitator, natural health consultant and fasting expert"
+  },
+  {
+   "t": "li",
+   "text": "Auroville - India"
+  },
+  {
+   "t": "h3",
+   "text": "Pashneet Kaur"
+  },
+  {
+   "t": "p",
+   "text": "Empowering inner healing through mind-body-soul work"
+  },
+  {
+   "t": "li",
+   "text": "Chandigarh, India"
+  },
+  {
+   "t": "h3",
+   "text": "Gianni Neiviller"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork for healing, clarity, and recovery"
+  },
+  {
+   "t": "li",
+   "text": "Los Angeles, United States"
+  },
+  {
+   "t": "h3",
+   "text": "Grace Dolan"
+  },
+  {
+   "t": "p",
+   "text": "\"Facilitating breath workshop and ice bath experiences to help you become more you. Shedding layers of ourselves through inner work Is like writing love notes to our mind body and spirit.\""
+  },
+  {
+   "t": "li",
+   "text": "Humboldt trinity and Mendocino county, USA"
+  },
+  {
+   "t": "h3",
+   "text": "Lauren Watkins"
+  },
+  {
+   "t": "p",
+   "text": "I work across the physical, emotional, energetic, and the mystical layers of the body."
+  },
+  {
+   "t": "li",
+   "text": "Washington DC, USA"
+  },
+  {
+   "t": "h3",
+   "text": "Sarika Karanwal"
+  },
+  {
+   "t": "p",
+   "text": "Helping You Heal, Regulate & Reconnect to Your True Self"
+  },
+  {
+   "t": "li",
+   "text": "Milpitas, California, United States"
+  },
+  {
+   "t": "h3",
+   "text": "Carla Flow"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork, Ice Bath, Somatic"
+  },
+  {
+   "t": "li",
+   "text": "Mexico City, Mexico"
+  },
+  {
+   "t": "h3",
+   "text": "Paula Andrea Vallejos Kokaly"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork and Ice Bath"
+  },
+  {
+   "t": "h3",
+   "text": "Angela Wu"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork, Somatic Shadow work and IFS"
+  },
+  {
+   "t": "li",
+   "text": "Cape Town, South Africa"
+  },
+  {
+   "t": "h3",
+   "text": "Youssef Mufarrej Zitan"
+  },
+  {
+   "t": "p",
+   "text": "I 𝑖𝑛𝑠𝑝𝑖𝑟𝑒 𝑎𝑛𝑑 𝑔𝑢𝑖𝑑𝑒 𝑖𝑛𝑑𝑖𝑣𝑖𝑑𝑢𝑎𝑙𝑠 𝑜𝑛 𝑎 𝑗𝑜𝑢𝑟𝑛𝑒𝑦 𝑜𝑓 𝑠𝑒𝑙𝑓-𝑑𝑖𝑠𝑐𝑜𝑣𝑒𝑟𝑦"
+  },
+  {
+   "t": "li",
+   "text": "Tangier, Morocco"
+  },
+  {
+   "t": "h3",
+   "text": "Elisa Fausto"
+  },
+  {
+   "t": "p",
+   "text": "Alchemy of Wellness"
+  },
+  {
+   "t": "li",
+   "text": "Dubai, UAE"
+  },
+  {
+   "t": "h3",
+   "text": "Elisabeth Bohler"
+  },
+  {
+   "t": "p",
+   "text": "Breathwork, Ice Bath, Yoga"
+  },
+  {
+   "t": "li",
+   "text": "Dubai, United Arab Emirates"
+  },
+  {
+   "t": "h3",
+   "text": "Sandra Abou Sleiman"
+  },
+  {
+   "t": "p",
+   "text": "Yoga & Breathwork"
+  },
+  {
+   "t": "li",
+   "text": "Beirut, Lebanon"
+  },
+  {
+   "t": "li",
+   "text": "Mastery Fully Certified Breathwork Facilitator Training – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Fully Certified Breathwork Facilitator Training – Online"
+  },
+  {
+   "t": "li",
+   "text": "Online Trainings Fully Certified Breathwork Facilitator Training"
+  },
+  {
+   "t": "li",
+   "text": "Essential 11 Week Course"
+  },
+  {
+   "t": "li",
+   "text": "Experiences Private Retreat"
+  },
+  {
+   "t": "li",
+   "text": "Nov 8/9 – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Dec 12 – Paris"
+  },
+  {
+   "t": "li",
+   "text": "Feb 20/27 – Bali (Francais)"
+  },
+  {
+   "t": "li",
+   "text": "About"
+  },
+  {
+   "t": "li",
+   "text": "Contact"
+  },
+  {
+   "t": "li",
+   "text": "Home"
+  },
+  {
+   "t": "a",
+   "href": "https://join.chat/en/powered/?utm_medium=widget&#038;utm_source=breathingcoldbali.com",
+   "text": "Powered by Joinchat"
+  }
+ ]
+}

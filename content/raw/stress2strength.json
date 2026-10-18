@@ -1,0 +1,395 @@
+{
+ "slug": "stress2strength",
+ "title": "Transform Stress into Strength with Breath - BreathingCold",
+ "desc": "",
+ "images": [
+  "/images/202101-dsc05296-min-min.jpg",
+  "/images/202012-logo-web2.png",
+  "/images/202301-untitled-350-100-px1.png",
+  "/images/202205-4-1.png",
+  "/images/202303-logo-new.png",
+  "/images/202401-2.jpg",
+  "/images/202401-1.jpg",
+  "/images/202205-9-1.png",
+  "/images/202303-guy.jpeg",
+  "/images/202112-alex-min.jpg",
+  "/images/202109-25.jpg",
+  "/images/202301-logo-web2.png"
+ ],
+ "videos": [
+  "youtube:xB7Ij79lTNI",
+  "youtube:vizrujkYd2k"
+ ],
+ "faq": [],
+ "blocks": [
+  {
+   "t": "img",
+   "src": "/images/202303-logo-new.png",
+   "alt": "Logo BreathingCold"
+  },
+  {
+   "t": "p",
+   "text": "Your Journey to changing your relationship with STRESS!"
+  },
+  {
+   "t": "h1",
+   "text": "Transform Stress into Strength with Breathingcold"
+  },
+  {
+   "t": "p",
+   "text": "Are you ready to break free from the chains of stress and anxiety, reclaim your inner peace, and discover the transformative power of your breath?"
+  },
+  {
+   "t": "p",
+   "text": "Embark on a 5-week journey that combines the art of Breathwork, Authentic Relating, Conscious Somatic Movement, Cold Bath and the magic of a heart-centered community."
+  },
+  {
+   "t": "p",
+   "text": "Together, we'll explore how to reset your nervous system, build resilience, and unlock deep emotional balance — while opening up to others in a safe, supportive space."
+  },
+  {
+   "t": "p",
+   "text": "Throughout this journey, you'll feel seen, heard, and supported by a like-minded tribe , creating connections that make the transformation even deeper and more sustainable."
+  },
+  {
+   "t": "video",
+   "src": "https://www.youtube.com/embed/xB7Ij79lTNI?si=C39lRNmlNb1DX9O9"
+  },
+  {
+   "t": "p",
+   "text": "Stress is part of life — but how we experience it determines whether it drains us or strengthens us. It can be a teacher, a motivator, and even a doorway to deeper self-awareness. The key is learning to work with stress rather than against it — using simple, safe, and free tools to regulate your nervous system, release tension, and reclaim your energy."
+  },
+  {
+   "t": "p",
+   "text": "This 5-week journey is designed to do exactly that. Each week we'll meet live for 2 hours to breathe together, ask questions, share, and witness one another. These weekly gatherings create a space of authentic connection where you feel seen, supported, and inspired — a living reminder that you're not alone on this path."
+  },
+  {
+   "t": "p",
+   "text": "Alongside the live sessions, you'll receive unlimited access to the Breathingcold Online Course on Stress — a rich library of videos and practices on nervous system regulation. This combination of live interaction and on-demand learning allows you to integrate the tools at your own pace while staying anchored in a supportive group."
+  },
+  {
+   "t": "p",
+   "text": "More than 7,000 people have already experienced Breathingcold workshops and transformed their lives with these modalities. Now you're invited to go deeper: to explore the potency of Breathwork, cold immersion, and heart-centered community over five weeks — building resilience, clarity, and a healthier relationship with stress that ripples out into every area of your life."
+  },
+  {
+   "t": "p",
+   "text": "Powerful HEALING modalities"
+  },
+  {
+   "t": "p",
+   "text": "A strong INNER CONNECTION to your BODY, MIND, and SOUL"
+  },
+  {
+   "t": "p",
+   "text": "AMAZING TOOLS & HACKS to improve your life"
+  },
+  {
+   "t": "p",
+   "text": "EXPERIENCE FIVE breathing techniques to SUPPORT you throughout the day"
+  },
+  {
+   "t": "p",
+   "text": "Deep UNDERSTANDING of what is Stress so you can change your relationship to it"
+  },
+  {
+   "t": "p",
+   "text": "RECONNECTION to yourself"
+  },
+  {
+   "t": "p",
+   "text": "CONFIDENCE that you can make tangible changes in your life"
+  },
+  {
+   "t": "p",
+   "text": "Greater APPRECIATION of what Stress is trying to communicate with you"
+  },
+  {
+   "t": "p",
+   "text": "Becoming LIMITLESS!"
+  },
+  {
+   "t": "a",
+   "href": "/checkout/?add-to-cart=1403",
+   "text": "I'M IN! SIGN ME UP!"
+  },
+  {
+   "t": "h4",
+   "text": "The Stress Mastery Breathwork Training"
+  },
+  {
+   "t": "p",
+   "text": "Includes a new practical breathing techniques every week for 5 weeks and engaging insights on stress. Once-weekly emails contain step-by-step videos, fun challenges, & bonus content."
+  },
+  {
+   "t": "p",
+   "text": "Developing awareness and a personal practice is fundamental but doing it with the support of a caring community of like-minded humans in our private Facebook group is truly wonderful. New friends to enjoy the journey with are waiting for you!"
+  },
+  {
+   "t": "p",
+   "text": "Regular sessions to experience the breath with Alex, ask questions, welcome amazing guests facilitators, experience different breathing techniques and discover new integration tools."
+  },
+  {
+   "t": "h4",
+   "text": "This Online Course is for you if:"
+  },
+  {
+   "t": "li",
+   "text": "You're experiencing occasional stress or simply aim for a more balanced life."
+  },
+  {
+   "t": "li",
+   "text": "Your would like to use breathwork to manage stress and prevent burnout."
+  },
+  {
+   "t": "li",
+   "text": "You're feeling overwhelmed and seeking effective solutions."
+  },
+  {
+   "t": "li",
+   "text": "You're looking to reduce chronic stress and physical discomfort."
+  },
+  {
+   "t": "li",
+   "text": "You're ready to find focus, and make clear decisions."
+  },
+  {
+   "t": "li",
+   "text": "You desire improved sleep and digestion & to regulate your nervous system."
+  },
+  {
+   "t": "li",
+   "text": "You are looking for tools to find balance and reduce the impact of daily stressors."
+  },
+  {
+   "t": "li",
+   "text": "You have a high-pressure job or demanding schedules."
+  },
+  {
+   "t": "h5",
+   "text": "What Our Students Say:"
+  },
+  {
+   "t": "img",
+   "src": "/images/202401-2.jpg",
+   "alt": "Image"
+  },
+  {
+   "t": "p",
+   "text": "Mini course for stress was really awesome. I've shared the technique with my daughter before bed when she is too hyperactive which really helped her calm down. I think these breathing techniques are such helpful tools we can use in our daily life. Thank you Alex!!"
+  },
+  {
+   "t": "h1",
+   "text": "Hika"
+  },
+  {
+   "t": "img",
+   "src": "/images/202401-1.jpg",
+   "alt": "Image"
+  },
+  {
+   "t": "p",
+   "text": "I highly value this course for its practicality and well-organized structure, encompassing crucial aspects of each breathing technique. It's user-friendly, making it easy to comprehend, follow, and put into practice. Incredibly beneficial overall; implementing these techniques personally has significantly enhanced my understanding and application. This accessible day-to-day tool for self-care and wellness is of utmost importance. Highly recommended—it's truly remarkable."
+  },
+  {
+   "t": "h1",
+   "text": "Cristina"
+  },
+  {
+   "t": "h4",
+   "text": "Enroll today and embark on a transformative journey toward a more balanced, centered, and stress-resilient you."
+  },
+  {
+   "t": "h1",
+   "text": "Join the BreathingCold Online Breathwork Training."
+  },
+  {
+   "t": "h6",
+   "text": "Get Started"
+  },
+  {
+   "t": "h1",
+   "text": "The investment for the training is 28 US$ (instead of 125 US$ )"
+  },
+  {
+   "t": "a",
+   "href": "/checkout/?add-to-cart=1403",
+   "text": "GET STARTED TODAY!"
+  },
+  {
+   "t": "h6",
+   "text": "Frequently Asked Questions"
+  },
+  {
+   "t": "img",
+   "src": "/images/202303-guy.jpeg",
+   "alt": "Image"
+  },
+  {
+   "t": "p",
+   "text": "I feel incredibly lucky to have participated in Alex's breathwork workshop twice before. While I gained so much insight from each session, I always struggled to retain all the information and concepts in a structured way. That's why I was excited to enroll in Alex's online course on breathwork, and it was the perfect answer to my little issue."
+  },
+  {
+   "t": "p",
+   "text": "The online course allowed me to take my time and fully absorb the material, which made it easier to understand what I can explore and achieve through breathwork. I love how I can revisit specific topics whenever I need to, which has helped me elaborate further on my own path and my own workshops as a facilitator."
+  },
+  {
+   "t": "p",
+   "text": "Alex has put together a beautiful collection of knowledge and energy sharing, and I am so grateful for all that I have learned. Since starting the course two months ago, I keep coming back to it whenever I need to ground myself and get back to some key and elementary topics. I know that this course will continue to infuse my practice as I keep rediscovering hidden aspects that I didn't fully grasp the first time around."
+  },
+  {
+   "t": "p",
+   "text": "I'm really looking forward to taking Alex's course on ice plunging and authentic relating. Overall, I can't recommend this online course on breathwork enough. If you're questioning whether or not to take it, just do it! You never know what you might discover, and it could be the perfect way to deepen your understanding of breathwork and achieve your goals."
+  },
+  {
+   "t": "p",
+   "text": "Alex's style is very unique. he is sharing from a very heartfull position. Although he has clearly done the work on the scientific aspect of things (even if there is always so much to understand there), he opens up the topics to other levels in a beautifull and open way. If find that it helps making the course usefull in my everyday life."
+  },
+  {
+   "t": "h1",
+   "text": "Guy"
+  },
+  {
+   "t": "p",
+   "text": "Follow these 3 easy steps to join The BreathingCold Conquer Stress Online Training."
+  },
+  {
+   "t": "h1",
+   "text": "Purchase the COurse"
+  },
+  {
+   "t": "p",
+   "text": "Pay via credit/debit card or bank transfer. Apply for payment options."
+  },
+  {
+   "t": "h1",
+   "text": "JOIN OUR COmmunity"
+  },
+  {
+   "t": "p",
+   "text": "Access our private Facebook group to meet fellow breathworkers."
+  },
+  {
+   "t": "h1",
+   "text": "BEGIN THE COURSE"
+  },
+  {
+   "t": "p",
+   "text": "We'll send you weekly content, assignments and extra learning bonuses."
+  },
+  {
+   "t": "h1",
+   "text": "Get Started Today!"
+  },
+  {
+   "t": "p",
+   "text": "The investment is 28 US$ (instead of 125 US$)"
+  },
+  {
+   "t": "a",
+   "href": "/checkout/?add-to-cart=1403",
+   "text": "Sign up Today!"
+  },
+  {
+   "t": "p",
+   "text": "Practicing Breathwork can result in the most profound transformational and healing experiences."
+  },
+  {
+   "t": "p",
+   "text": "It all begins with one breath."
+  },
+  {
+   "t": "p",
+   "text": "About Your Facilitator My intention with this course is : My intention with this short course is to assist YOU in your everyday struggle with STRESS. Changing your relation to your breath can be life changing."
+  },
+  {
+   "t": "p",
+   "text": "Breathwork is an incredible tool to bypass the mind and access the true self that resides within our physical body. With a focus on enhancing your healing journey, I've dedicated my professional career to breathwork, conducting workshops, and facilitating transformative experiences. Having welcomed over 6,000 participants and mentored nearly 400 facilitators worldwide, I understand the profound impact this practice can have."
+  },
+  {
+   "t": "p",
+   "text": "Through this program, I share practical tools and techniques that will enable you to live your life fully. My goal is that this course helps you liberate yourself from chronic STRESS and unlock the life you are meant to live."
+  },
+  {
+   "t": "p",
+   "text": "Guiding you through heart-centered practices such as breathwork, ice baths, and authentic relating is my passion. In this short course, we'll embark on a journey of self-discovery, reconnect with your inner self, and embrace your truth, voice, and breath."
+  },
+  {
+   "t": "p",
+   "text": "Alex Tsuk"
+  },
+  {
+   "t": "h4",
+   "text": "Join The BreathingCold Conquer Stress Online Breathwork Training–and become LIMITLESS!"
+  },
+  {
+   "t": "h2",
+   "text": "Webinar"
+  },
+  {
+   "t": "h4",
+   "text": "Not ready to join yet? Enjoy this free webinar filled with valuable insights that will change how you look at the Breath forever!"
+  },
+  {
+   "t": "video",
+   "src": "https://www.youtube.com/embed/vizrujkYd2k"
+  },
+  {
+   "t": "img",
+   "src": "/images/202301-logo-web2.png",
+   "alt": "Image"
+  },
+  {
+   "t": "h1",
+   "text": "&copy; BreathingCold"
+  },
+  {
+   "t": "li",
+   "text": "Mastery Fully Certified Breathwork Facilitator Training – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Fully Certified Breathwork Facilitator Training – Online"
+  },
+  {
+   "t": "li",
+   "text": "Online Trainings Fully Certified Breathwork Facilitator Training"
+  },
+  {
+   "t": "li",
+   "text": "Essential 11 Week Course"
+  },
+  {
+   "t": "li",
+   "text": "Experiences Private Retreat"
+  },
+  {
+   "t": "li",
+   "text": "Nov 8/9 – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Dec 12 – Paris"
+  },
+  {
+   "t": "li",
+   "text": "Feb 20/27 – Bali (Francais)"
+  },
+  {
+   "t": "li",
+   "text": "About"
+  },
+  {
+   "t": "li",
+   "text": "Contact"
+  },
+  {
+   "t": "li",
+   "text": "Home"
+  },
+  {
+   "t": "a",
+   "href": "https://join.chat/en/powered/?utm_medium=widget&#038;utm_source=breathingcoldbali.com",
+   "text": "Powered by Joinchat"
+  }
+ ]
+}

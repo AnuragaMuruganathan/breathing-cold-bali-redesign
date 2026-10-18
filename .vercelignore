@@ -1,0 +1,8 @@
+# Keep uploads small: none of this is needed to build or serve the site.
+.image-archive
+content/raw
+scripts
+.next
+*.tsbuildinfo
+README.md
+audit

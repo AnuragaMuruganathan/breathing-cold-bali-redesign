@@ -1,0 +1,75 @@
+{
+ "slug": "online-thank-you",
+ "title": "online-thank-you - BreathingCold",
+ "desc": "",
+ "images": [
+  "/images/202101-dsc05296-min-min.jpg",
+  "/images/202012-logo-web2.png",
+  "/images/202301-untitled-350-100-px1.png",
+  "/images/202603-facilitate-from-your-authentic-self.webp",
+  "/images/202609-waterfall-in-ubud-bali.webp"
+ ],
+ "videos": [],
+ "faq": [],
+ "blocks": [
+  {
+   "t": "img",
+   "src": "/images/202603-facilitate-from-your-authentic-self.webp",
+   "alt": "Alex facilitating a big group of breathwork trainers to be on his retreat"
+  },
+  {
+   "t": "a",
+   "href": "/",
+   "text": "Go to Home"
+  },
+  {
+   "t": "li",
+   "text": "Mastery Fully Certified Breathwork Facilitator Training – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Fully Certified Breathwork Facilitator Training – Online"
+  },
+  {
+   "t": "li",
+   "text": "Online Trainings Fully Certified Breathwork Facilitator Training"
+  },
+  {
+   "t": "li",
+   "text": "Essential 11 Week Course"
+  },
+  {
+   "t": "li",
+   "text": "Experiences Private Retreat"
+  },
+  {
+   "t": "li",
+   "text": "Nov 8/9 – Bali"
+  },
+  {
+   "t": "li",
+   "text": "Dec 12 – Paris"
+  },
+  {
+   "t": "li",
+   "text": "Feb 20/27 – Bali (Francais)"
+  },
+  {
+   "t": "li",
+   "text": "About"
+  },
+  {
+   "t": "li",
+   "text": "Contact"
+  },
+  {
+   "t": "li",
+   "text": "Home"
+  },
+  {
+   "t": "a",
+   "href": "https://join.chat/en/powered/?utm_medium=widget&#038;utm_source=breathingcoldbali.com",
+   "text": "Powered by Joinchat"
+  }
+ ]
+}

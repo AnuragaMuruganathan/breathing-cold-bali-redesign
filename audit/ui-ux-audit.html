@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BreathingCold UI/UX Audit</title>
+<style>
+:root{
+  --bg:#f6f4ef;--surface:#ffffff;--surface-2:#efece4;--ink:#16222b;--ink-soft:#56636d;--line:#dcd7cc;
+  --navy:#0a3d62;--ice:#0090b8;
+  --high:#b42318;--high-bg:#fdecea;--med:#a15c07;--med-bg:#fdf3e1;--low:#36597a;--low-bg:#e8eff6;--ok:#1d7a46;--ok-bg:#e5f4ea;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1620;--surface:#122230;--surface-2:#0f1d29;--ink:#e6edf2;--ink-soft:#9fb0bd;--line:#23394b;
+  --navy:#8cc8ee;--ice:#4fd2f5;
+  --high:#ff8a80;--high-bg:#3a1a1a;--med:#f3b562;--med-bg:#35290f;--low:#9cc3e6;--low-bg:#172c40;--ok:#7bd3a0;--ok-bg:#12301f;
+}}
+:root[data-theme="dark"]{
+  --bg:#0b1620;--surface:#122230;--surface-2:#0f1d29;--ink:#e6edf2;--ink-soft:#9fb0bd;--line:#23394b;
+  --navy:#8cc8ee;--ice:#4fd2f5;
+  --high:#ff8a80;--high-bg:#3a1a1a;--med:#f3b562;--med-bg:#35290f;--low:#9cc3e6;--low-bg:#172c40;--ok:#7bd3a0;--ok-bg:#12301f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.8rem,1.3rem+2vw,2.6rem);font-weight:600;letter-spacing:-.01em;margin:0 0 8px;color:var(--navy)}
+h2{font-size:1.35rem;margin:44px 0 14px;color:var(--navy)}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--ink-soft)}
+.meta{font-size:.9rem;color:var(--ink-soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi b{display:block;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.85rem;color:var(--ink-soft)}
+.kpi.high b{color:var(--high)}.kpi.med b{color:var(--med)}.kpi.low b{color:var(--low)}.kpi.ok b{color:var(--ok)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+ol.prio{margin:0;padding-left:1.3rem}
+ol.prio li{margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-soft);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:5px;word-break:break-word}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar input,.toolbar select{font:inherit;font-size:.92rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:40px}
+.toolbar input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.count{font-size:.88rem;color:var(--ink-soft);margin-left:auto}
+.f{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--low);border-radius:var(--radius);padding:16px 18px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:6px 18px}
+.f.high{border-left-color:var(--high)}.f.medium{border-left-color:var(--med)}
+.f .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;grid-column:1/-1}
+.tag{font-size:.74rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--ink-soft)}
+.tag.open{background:var(--med-bg);color:var(--med)}
+.f .note{margin-top:8px;font-size:.9rem;color:var(--med)}
+.tag.high{background:var(--high-bg);color:var(--high)}.tag.medium{background:var(--med-bg);color:var(--med)}.tag.low{background:var(--low-bg);color:var(--low)}.tag.fixed{background:var(--ok-bg);color:var(--ok)}
+.f .body{min-width:0}
+.f .pages{font-size:.85rem;color:var(--ink-soft);margin-bottom:8px;word-break:break-word}
+.f .fix{margin-top:8px;padding:10px 12px;background:var(--surface-2);border-radius:10px;font-size:.93rem}
+.f .fix b{color:var(--navy)}
+.f .thumb{width:150px;align-self:start}
+.f .thumb button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.f .thumb img{display:block;width:150px;height:110px;object-fit:cover;object-position:top}
+.f .thumb small{display:block;font-size:.72rem;color:var(--ink-soft);margin-top:4px;word-break:break-all}
+@media (max-width:640px){.f{grid-template-columns:1fr}.f .thumb{width:100%}.f .thumb img{width:100%;height:160px}}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1000px)}
+dialog::backdrop{background:rgba(4,16,26,.82)}
+dialog img{display:block;max-width:100%;max-height:88vh;border-radius:10px}
+dialog form{text-align:right;margin-bottom:8px}
+dialog button{font:inherit;background:var(--surface);color:var(--ink);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.theme{position:absolute;top:16px;right:16px}
+footer{padding:40px 0 60px;color:var(--ink-soft);font-size:.88rem}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap" style="position:relative">
+<button class="chip theme" id="themeBtn" type="button" aria-label="Toggle colour theme">Theme</button>
+<header class="top">
+  <p class="meta">Audit date: 18 October 2026 · Next.js 16.4 production build · 25 routes × desktop (1440px) + mobile (390px)</p>
+  <h1>BreathingCold — UI/UX audit</h1>
+  <p class="muted">Every page was rendered from a production build and screenshotted full-length at desktop and mobile sizes. The screenshots were reviewed section by section, cross-checked against the source code, and combined with automated checks (overflow, image resolution, text size, tap targets, headings). Each finding names the section, explains the problem, and gives a concrete fix with a file reference.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<h2>Status</h2>
+<div class="card"><p>A fix pass was applied on 19 October 2026. Every finding is tagged <b>fixed</b> or <b>needs you</b>. The open items need content only you have: the correct email, real portraits, price anchors and checkout links. Each open card says exactly what is missing.</p></div>
+
+<h2>Top priorities (as found)</h2>
+<div class="grid2">
+  <div class="card">
+    <h3>Fix before launch</h3>
+    <ol class="prio">
+      <li><b>A Zoom meeting password is published</b> in the "Does Breathwork Work Online?" post.</li>
+      <li><b>The contact email is <code>alex@bookgreener.com</code></b>, and the contact form has no message field. It always reports success, even when sending fails.</li>
+      <li><b>The French 7-day retreat "Réserver ma place" buttons go to /contact/</b> instead of a booking page.</li>
+      <li><b>A stock photo with a visible Freepik watermark</b> is used as the hero on /conquer-stress-through-breath.</li>
+      <li><b>/4-day-breathwork-retreat-bali sells a 2-day retreat.</b> Its URL, copy and duration contradict each other.</li>
+      <li><b>Visitors with reduced motion turned on can't reach the "Retreats" and "11-week" cards</b> on the homepage.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Biggest visual wins</h3>
+    <ol class="prio">
+      <li><b>Remove images with text baked in</b> (flyers, Canva covers, Google-review screenshots, YouTube title art). Their text clashes with the real headlines.</li>
+      <li><b>Stop repeating photos.</b> The same 10–12 images appear 2–3 times on a page and across most pages.</li>
+      <li><b>Remove the circular blue frames baked into testimonial portraits.</b> The 4:3 crop cuts them into broken arches.</li>
+      <li><b>Line up split-section text with the page grid.</b> It currently starts 16–30px inside the edge every other section uses.</li>
+      <li><b>Fix the odd-item grids on mobile.</b> Stats, hero facts, trainers and galleries leave orphan cells.</li>
+      <li><b>Make long sections shorter on mobile</b> (steps, reviews, graduates, blog list, footer). Some pages are 9–14 screens tall.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>Optimisation for Vercel — done in this pass</h2>
+<div class="card">
+  <div class="tablewrap"><table>
+    <thead><tr><th>Item</th><th>Before</th><th>After</th><th>What changed</th></tr></thead>
+    <tbody>
+      <tr><td><code>public/</code> size</td><td class="num">118 MB</td><td class="num">18 MB</td><td>138 PNG/JPEG files were converted to WebP, capped at 1920px on the long edge, quality 78. Every reference in <code>src/</code> and <code>content/blog.json</code> was updated.</td></tr>
+      <tr><td>Unused images</td><td class="num">20.9 MB shipped</td><td class="num">0</td><td>Images nothing references, plus the replaced originals, were moved to <code>.image-archive/</code>. That folder is gitignored and listed in <code>.vercelignore</code>, so nothing is deleted but none of it gets deployed.</td></tr>
+      <tr><td>Blog images</td><td>52 blank</td><td>All visible</td><td>The WordPress lazy-load leftovers had <code>src="data:image/svg…"</code> with the real URL in <code>data-src</code>, so they never loaded. They were rewritten to real <code>&lt;img&gt;</code> tags with <code>width</code>/<code>height</code> (no layout shift), <code>loading="lazy"</code> and <code>decoding="async"</code>. The fake srcsets were removed.</td></tr>
+      <tr><td>Deploy upload</td><td>—</td><td>Trimmed</td><td>A new <code>.vercelignore</code> excludes <code>.image-archive</code>, <code>content/raw</code>, <code>scripts</code>, <code>audit</code>, <code>.next</code> and <code>*.tsbuildinfo</code>.</td></tr>
+      <tr><td>Repeatable</td><td>—</td><td><code>scripts/optimize-images.mjs</code></td><td>Run <code>node scripts/optimize-images.mjs</code> after adding images, or add <code>--dry</code> to preview. It is safe to run again.</td></tr>
+      <tr><td>Screenshot testimonials</td><td>Detected by <code>.png</code></td><td><code>fit: "contain"</code></td><td>The letterbox logic used to check for a <code>.png</code> extension. It now uses an explicit <code>Img.fit</code> flag.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta" style="margin-top:10px">Verified: <code>tsc --noEmit</code> is clean, <code>next build</code> generates all 50 pages, every image reference resolves to a file, and no page has broken images or horizontal overflow.</p>
+</div>
+
+<h2>All findings</h2>
+<div class="toolbar" role="search">
+  <input id="q" type="search" placeholder="Search issue, page, section, file…" aria-label="Search findings">
+  <div class="chips" id="sevChips" aria-label="Severity"></div>
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="page" aria-label="Page"><option value="">All pages</option></select>
+  <span class="count" id="count" aria-live="polite"></span>
+</div>
+<div id="list"></div>
+
+<footer>Screenshots referenced in the findings are in <code>audit/screenshots/</code>; click a thumbnail to enlarge it. Line numbers refer to the code at the time of the audit.</footer>
+</div>
+
+<dialog id="lb"><form method="dialog"><button>Close</button></form><img id="lbImg" alt=""></dialog>
+
+<script>
+const F = [
+/* ---------- critical bugs / trust ---------- */
+{s:"high",c:"bug",p:"does-breathwork-work-online",v:"both",sec:"Article ending “Join us here:”",i:"The full Zoom meeting URL, including its ?pwd= password, is printed as visible body text. It wraps across lines and runs to the screen edge on mobile.",f:"In content/blog.json, replace it with a “Join the Monday Ritual →” link to /live-breathwork-authentic-relating-circling/. Add .prose-bc a{overflow-wrap:anywhere} as a guard (globals.css:136).",img:"does-breathwork-work-online-desktop-03.jpg"},
+{s:"high",c:"bug",p:"contact (and the mail icon on every page)",v:"both",sec:"Let’s talk – Email",i:"The public contact address is alex@bookgreener.com, a domain unrelated to BreathingCold. It looks like a placeholder and hurts trust.",f:"Set the correct address in src/content/site.ts:5.",img:"contact-desktop-00.jpg"},
+{s:"high",c:"bug",p:"contact",v:"both",sec:"Let’s talk form",i:"The form has no message field (only Name, Email, Phone, City). The consent text is newsletter wording. The request uses fetch mode:'no-cors', so it always shows success and the error state can never appear.",f:"Add a textarea in ContactBlock.tsx (after line 81). Make the newsletter consent an optional checkbox. Post through a server route so failures are detected.",img:"contact-mobile-01.jpg"},
+{s:"high",c:"bug",p:"7-jours-retraites-metamorphose, 7-jours-retraites-metamorphose-margaux-alexandre",v:"both",sec:"Hero, L’investissement, final CTA",i:"Every “Réserver ma place” button links to /contact/, a generic contact page, not a booking or checkout page. The 1-jour sibling uses a real checkout.",f:"Point the CTAs to the checkout/booking URL (7-jours…ts:25, :160, :191 and margaux…ts:25, :172, :203).",img:"7-jours-retraites-metamorphose-desktop-00.jpg"},
+{s:"high",c:"images",p:"conquer-stress-through-breath",v:"both",sec:"Hero + “Watch how breathwork transforms stress” video",i:"The hero is a stock photo with a visible “freepik” watermark. The crop shows only a beard and chin. The same image is reused as the video poster right below, so the first two screens show the same faceless stock model.",f:"Replace /images/202302-bw13.webp (conquer-stress-through-breath.ts:14 and :40) with a licensed BreathingCold photo, and give the video its own poster.",img:"conquer-stress-through-breath-desktop-00.jpg"},
+{s:"high",c:"bug",p:"4-day-breathwork-retreat-bali",v:"both",sec:"Whole page",i:"The URL says 4-day, but the hero, facts, meta title and CTA all say 2 days. It sells the same Nov 8/9 event as /breathwork_icebath_experience with weaker content: no price and no dates list.",f:"Redirect it to /breathwork_icebath_experience/, or fix the copy (4-day…ts:6/12/18) and add pricing and dates sections.",img:"4-day-breathwork-retreat-bali-desktop-00.jpg"},
+{s:"high",c:"bug",p:"home",v:"desktop",sec:"Find Your Path (programmes scroller)",i:"With prefers-reduced-motion (or no GSAP pin), the track is a single row inside an overflow-hidden 100svh section. Only cards 01–02 are visible; “Essential 11-Week Course” and “Retreats” are clipped off-screen and can’t be reached. The hero “Retreats” button links to this section.",f:"ProgramsScroller.tsx:68/73: add motion-reduce:lg:overflow-x-auto (or a 2×2 grid) and remove lg:h-[100svh] when not pinned. Hide the “Scroll” hint (line 77).",img:"home-desktop-01.jpg"},
+{s:"high",c:"bug",p:"the_facilitator_training_that_is_really_about_you",v:"both",sec:"Article body opening",i:"The post body starts with a second <h1> repeating the title. It renders as small grey text, and the page ends up with two H1s.",f:"Strip the leading <h1> from content/blog.json, or remove it in src/lib/blog.ts. Add .prose-bc h1{display:none} as a safety net.",img:"the_facilitator_training_that_is_really_about_you-desktop-00.jpg"},
+{s:"high",c:"typography",p:"the_facilitator_training_that_is_really_about_you",v:"both",sec:"Article subheads",i:"Subheads (“A Container Designed for Space”, “Why Three Weeks?”, “The Paradox”…) are plain <p>, so the article is one unbroken wall of one-line paragraphs with nothing to scan.",f:"Convert them to <h2> in content/blog.json so they pick up .prose-bc h2 (globals.css:128).",img:"the_facilitator_training_that_is_really_about_you-desktop-01.jpg"},
+{s:"medium",c:"bug",p:"the_facilitator_training_that_is_really_about_you",v:"both",sec:"“Clear agreements” / “When there is:” lists",i:"Lists are written as literal “* No advice giving<br>”, so readers see raw asterisks. A stray lone “—” paragraph appears before the last section.",f:"Convert to <ul><li> in content/blog.json, and replace the “—” with <hr> plus a .prose-bc hr style.",img:"the_facilitator_training_that_is_really_about_you-desktop-01.jpg"},
+{s:"medium",c:"bug",p:"breathwork-online-course",v:"both",sec:"Your 11-week journey",i:"The heading says 11 weeks, but the grid numbers the bonus “12”, so it reads as a 12th week.",f:"Add an optional label to step items and render “Bonus” instead of the index (Sections.tsx:170, breathwork-online-course.ts:80).",img:"breathwork-online-course-desktop-01.jpg"},
+{s:"medium",c:"consistency",p:"online, home, footer, breathwork_icebath_experience, live-breathwork-…, 7-day-…",v:"both",sec:"Stats bands",i:"The numbers contradict each other: Google reviews show 266, 275 and 226 on different pages; graduates show 534 and 534+; /online says “8 Modules” but lists 7. The 2-day retreat shows a “400h GPBA” stat that belongs to the facilitator training.",f:"Move the stats into one shared constant in src/content/site.ts and reference it everywhere. Fix online.ts:33-34 and replace the 400h stat on breathwork_icebath_experience.",img:"online-desktop-00.jpg"},
+{s:"medium",c:"consistency",p:"7-jours-retraites-metamorphose, 7-jours-retraites-metamorphose-margaux-alexandre",v:"both",sec:"Places disponibles",i:"Two pages sell the same retreat (20–27 fév 2027) with different availability: 10/16 places on one, 8/16 on the other.",f:"Use one shared constant, and consider redirecting one URL to the other.",img:"7-jours-retraites-metamorphose-desktop-00.jpg"},
+{s:"medium",c:"consistency",p:"7-jours-retraites-metamorphose",v:"both",sec:"Vos guides",i:"The hero promises “avec Margaux et Alexandre”, but “Vos guides” (plural) shows only Alex.",f:"Add Margaux to the people items (7-jours…ts:119-130), as on the margaux sibling page.",img:"7-jours-retraites-metamorphose-desktop-02.jpg"},
+{s:"medium",c:"consistency",p:"1-jour-retraites-metamorphose-avec-alex-et-guy, 7-jours pages",v:"both",sec:"Ce que nos participants partagent",i:"The testimonials come from the 3-week Bali facilitator training (“trois semaines intenses”, “Elle m’a donné…”) but appear on a one-day Paris event led by two men.",f:"Use quotes from Metamorphose participants, or make the wording neutral (1-jour…ts:114-130).",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-desktop-02.jpg"},
+{s:"medium",c:"consistency",p:"1-jour-retraites-metamorphose-avec-alex-et-guy",v:"both",sec:"Rencontrons-nous d’abord (final CTA)",i:"The heading is about the free webinar, but the primary button is “Réserver ma place” and the webinar is only the secondary button.",f:"Swap the button order, or rewrite the heading (1-jour…ts:166-170).",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-desktop-03.jpg"},
+
+/* ---------- images with baked-in text / wrong images ---------- */
+{s:"high",c:"images",p:"start-here-free-breathwork-masterclass, free-5-day-breathwork-online-course",v:"both",sec:"Hero",i:"The hero background is a marketing graphic: a laptop mockup with “CONQUER STRESS / 5 days online course / GUIDED BY ALEXANDRE TSUK” baked in. That text collides with the real H1, subtitle and CTAs.",f:"Use a text-free photo (start-here…ts:14, free-5-day…ts:16).",img:"free-5-day-breathwork-online-course-desktop-00.jpg"},
+{s:"high",c:"images",p:"breathwork_icebath_experience",v:"both",sec:"Hero – 2-Day Breathwork Retreat Bali",i:"The hero is a promo flyer with its own text (“IN-PERSON… THE ART OF BEING HUMAN / UBUD BALI”) running through the H1 and the CTAs. It is also upscaled from 811px and looks soft.",f:"Replace hero.image (breathwork_icebath_experience.ts:14) with a clean, high-res photo.",img:"breathwork_icebath_experience-desktop-00.jpg"},
+{s:"high",c:"images",p:"live-breathwork-authentic-relating-circling",v:"both",sec:"Three practices, one journey",i:"The split image is a cropped event flyer (logo, “Wednesdays 19:00–21:00”, “$10 / $20 Live Event + Recording”) cut off at the left. The $20 tier contradicts the page’s $10 pricing.",f:"Swap for a real session photo (live…ts:45) and keep times and prices in text.",img:"live-breathwork-authentic-relating-circling-desktop-00.jpg"},
+{s:"high",c:"images",p:"blog, does-breathwork-work-online",v:"both",sec:"Featured card / post hero / Keep reading",i:"The cover of “Does Breathwork Work Online?” is a cropped screenshot of a Google review with text cut off at the edge. It is the largest image on /blog and sits ghosted behind the post H1.",f:"Replace post.image (/images/202605-untitled-design-20.webp) with a real photo. If the review matters, rebuild it as an HTML quote.",img:"blog-desktop-00.jpg"},
+{s:"high",c:"images",p:"blog, blog posts",v:"both",sec:"Post cards",i:"Three of the first five covers are Canva graphics with big baked-in headlines. object-cover crops those headlines at both edges, and the same title is then repeated in HTML below.",f:"Use the clean source photos as post.image in content/blog.json.",img:"blog-mobile-01.jpg"},
+{s:"medium",c:"contrast",p:"the_facilitator_training_that_is_really_about_you",v:"both",sec:"Post hero",i:"A text graphic is used as the hero background at 35% opacity, so ghosted words (“IS REALLY ABOUT YOU / BREATHINGCOLD”) sit behind the nav, logo and H1.",f:"Render the cover as the hero background only when it is a photo ([slug]/page.tsx:279-283); otherwise use the plain abyss band.",img:"the_facilitator_training_that_is_really_about_you-mobile-00.jpg"},
+{s:"medium",c:"images",p:"home, online, private_retreat, 7-day-…, 7-jours pages, breathwork-online-course, stress2strength, graduates",v:"both",sec:"Video sections and video testimonials",i:"Without a poster, VideoEmbed uses YouTube’s 480×360 hqdefault thumbnail stretched to about 1100px. It is blurry, letterboxed, and carries baked-in title art (“EVERYONE NEEDS TO LEARN THIS METHOD”, “WE ARE LIMITLESS!”, English text on French pages). The play button sits on the text or on faces.",f:"VideoEmbed.tsx:11: use maxresdefault.jpg with an sddefault fallback. Better, pass a local poster for each video. Use a smaller play button below md (line 42).",img:"online-desktop-03.jpg"},
+{s:"high",c:"images",p:"private_retreat",v:"both",sec:"Watch more testimonials",i:"The poster is a low-res thumbnail of someone pulling a face in ice with “INTRODUCTION TO THE RETREAT”, which doesn’t match the heading. On mobile the title is cropped.",f:"Add a proper poster (private_retreat.ts:133) and rename the section, or link a real testimonial video.",img:"private_retreat-mobile-06.jpg"},
+{s:"high",c:"images",p:"about, breathwork-facilitator-training-bali, online, graduates, 1-jour, 7-jours ×2, start-here, conquer-stress, stress2strength, 7-day, 4-day, limitedless",v:"both",sec:"Testimonial cards (Loz, Xenia, Gianni, Cristina, Sonakshi)",i:"The portraits have a circular blue ring baked into the image. The aspect-[4/3] object-cover crop cuts the circle into an arch with clipped ring arcs and odd corners. On stress2strength one card is a plain rectangle and the next two are arches.",f:"Re-export them as plain rectangular portraits. As a stop-gap, show them as true circles (w-40 aspect-square rounded-full) in Testimonials (Sections.tsx:254-262).",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-desktop-02.jpg"},
+{s:"high",c:"images",p:"graduates",v:"both",sec:"Gianni (grid) + “From the training room to the world”",i:"Gianni’s photo is low-res (400px), fish-eye distorted, with an oval vignette. It is used twice in a row, the second time large and visibly pixelated.",f:"Get a high-res rectangular portrait, and use a different image in the split (graduates.ts:81).",img:"graduates-desktop-02.jpg"},
+{s:"high",c:"images",p:"breathwork-facilitator-training-bali, about-breathingcold, start-here-free-breathwork-masterclass",v:"both",sec:"Meet Alexandre (Split)",i:"Portrait photos are centre-cropped into landscape split cells, cutting off Alex’s head (forehead on FT and About, everything above the mouth on start-here).",f:"Add an optional image.position to Img (types.ts:6) and apply it in Split (Sections.tsx:26), e.g. object-[50%_15%].",img:"start-here-free-breathwork-masterclass-desktop-01.jpg"},
+{s:"high",c:"images",p:"4-day-breathwork-retreat-bali, limitedless-2021-x",v:"both",sec:"Step away from daily life / gallery lead",i:"202609-group-of-breathwork-retreat…-.webp (with the trailing hyphen) is a cut-out with no background. It shows flat cream or navy around the heads and is soft.",f:"Use the uncropped original without the hyphen (4-day…ts:36, limitedless…ts:135).",img:"limitedless-2021-x-desktop-02.jpg"},
+{s:"medium",c:"images",p:"online",v:"both",sec:"What’s included",i:"The section image is the GPBA badge (text in image) forced into a 4:3 cover crop, which cuts off its ring and “ALLIANCE”. On mobile it is about 350px tall before any content.",f:"Show the badge small (fit contain, ~160px) next to the title and use a training photo here (Sections.tsx:112-113).",img:"online-desktop-00.jpg"},
+{s:"medium",c:"images",p:"online",v:"both",sec:"Gallery after Modules",i:"Several tiles are circular cut-outs on a dark background, which show as clipped ellipses with dark corners. This differs from the full-bleed galleries elsewhere.",f:"Swap in full-frame photos (online.ts gallery).",img:"online-desktop-01.jpg"},
+{s:"medium",c:"images",p:"breathwork-online-course",v:"both",sec:"What our students say",i:"The testimonials are 2023 screenshots floating in a navy frame with uneven side bars and different widths. They look pasted in, not designed.",f:"Crop proper portraits from the source photos (breathwork-online-course.ts:92/98).",img:"breathwork-online-course-desktop-02.jpg"},
+{s:"medium",c:"images",p:"about-breathingcold",v:"both",sec:"Quote – “I’m not a superhero…”",i:"The quote background is alex-web.webp centre-cropped to a wide band, so what shows through the overlay is mostly knees and a hand. The same photo is also used on home and FT.",f:"Use a landscape atmosphere image, or drop the image and keep a plain navy band (about-breathingcold.ts:74).",img:"about-breathingcold-desktop-01.jpg"},
+{s:"medium",c:"images",p:"live-breathwork-authentic-relating-circling",v:"both",sec:"Hero",i:"The hero image has a baked-in arch frame, so a curved edge shows behind the nav. The woman’s face sits under the nav bar.",f:"Use a full-bleed photo, or add object-position support to PageHero (PageHero.tsx:24).",img:"live-breathwork-authentic-relating-circling-desktop-00.jpg"},
+{s:"medium",c:"images",p:"live-breathwork-authentic-relating-circling",v:"both",sec:"Why this combination works / What you will leave with",i:"A compass-in-hand stock cliché, and a composite with Alex pasted in front of the group with a green cast. On mobile Alex is cut off at the left.",f:"Use real session photos (live…ts:83, :108).",img:"live-breathwork-authentic-relating-circling-mobile-03.jpg"},
+{s:"medium",c:"images",p:"limitedless-2021-x",v:"both",sec:"The Monday Ritual online",i:"An online Zoom session is illustrated with an outdoor ice-bath pool party. On desktop the cards end about 230px above the bottom of the image.",f:"Use an at-home breathwork image (limitedless…ts:174) and stretch the card grid to the image height.",img:"limitedless-2021-x-desktop-03.jpg"},
+{s:"medium",c:"images",p:"1-jour-retraites-metamorphose-avec-alex-et-guy",v:"both",sec:"Retrouver la cour de récré",i:"The image is the Margaux polaroid collage, the wrong people for an Alex & Guy page. It reads as a scrapbook graphic, and it is reused on both 7-jours pages.",f:"Use a movement or play photo (1-jour…ts:40).",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-desktop-00.jpg"},
+{s:"medium",c:"congestion",p:"7-jours-retraites-metamorphose, 7-jours-retraites-metamorphose-margaux-alexandre",v:"desktop",sec:"Hero",i:"The hero is a collage of tilted polaroids. The H1 runs across polaroid edges and Alex’s face, which is too busy behind thin display type.",f:"Use one calm photo (7-jours…ts:15, margaux…ts:15), or darken the left gradient in PageHero.tsx:27.",img:"7-jours-retraites-metamorphose-margaux-alexandre-desktop-00.jpg"},
+{s:"medium",c:"images",p:"7-jours-retraites-metamorphose-margaux-alexandre",v:"both",sec:"Vos guides – Margaux",i:"The portrait is a crop of a candid photo: her face is jammed at the top, and a stranger’s hand and smartwatch fill the foreground.",f:"Use a proper headshot (margaux…ts:138).",img:"7-jours-retraites-metamorphose-margaux-alexandre-mobile-06.jpg"},
+{s:"medium",c:"images",p:"bali-thank-you, online-thank-you",v:"both",sec:"Thank-you hero",i:"Both pages use the same 576px image stretched full width. It is soft, crops Alex’s head, and the H1 runs over his face on mobile. The online page shows an in-person Bali session.",f:"Use a sharp, wider image for each page (online-thank-you.ts:13, bali-thank-you.ts:13).",img:"bali-thank-you-desktop-00.jpg"},
+{s:"medium",c:"images",p:"breathwork-facilitator-training-bali",v:"both",sec:"Who this is for",i:"An indoor snapshot with a TV, clutter and harsh window light, weaker than the rest of the page. The 600px-tall image sits beside only 3 bullets.",f:"Use a cleaner outdoor facilitation photo (FT.ts:50) and lower the split min-height (Sections.tsx:25).",img:"breathwork-facilitator-training-bali-desktop-00.jpg"},
+{s:"medium",c:"images",p:"blog",v:"both",sec:"Journal grid",i:"Authentic Bali photos are mixed with generic stock (brain puzzle, “Breathe” in sand, sofa meditation) and 3-panel collages with white gutters. Some covers reuse page hero photos.",f:"Re-cover these posts with single photos from the BreathingCold library (content/blog.json).",img:"blog-desktop-01.jpg"},
+{s:"low",c:"images",p:"the_facilitator_training_that_is_really_about_you",v:"both",sec:"Inline photos",i:"All five inline photos carry a baked-in teal logo square in the corner, which reads like a stock watermark.",f:"Use unwatermarked originals for /images/202603-*.webp.",img:"the_facilitator_training_that_is_really_about_you-desktop-02.jpg"},
+{s:"low",c:"images",p:"about-breathingcold",v:"desktop",sec:"Gallery lead tile",i:"The lead bento image (202109-25) is mostly out-of-focus arm and head in the foreground.",f:"Lead with a cleaner image (about-breathingcold.ts:106).",img:"about-breathingcold-desktop-02.jpg"},
+{s:"low",c:"images",p:"4-day-breathwork-retreat-bali, limitedless-2021-x",v:"both",sec:"Gallery – ice-bath legs tile",i:"At lead-tile size the heavily textured ice photo reads as a glitch or glass filter.",f:"Use a clearer ice-bath photo as the lead (4-day…ts:63).",img:"4-day-breathwork-retreat-bali-desktop-01.jpg"},
+{s:"low",c:"images",p:"graduates",v:"mobile",sec:"Elisabeth Bohler",i:"The headshot hides her face behind hands and splashing water, so she can’t be identified.",f:"Ask for a front-facing portrait.",img:"graduates-mobile-03.jpg"},
+{s:"low",c:"images",p:"1-jour-retraites-metamorphose-avec-alex-et-guy, free-5-day-breathwork-online-course",v:"both",sec:"Gallery",i:"A Bali rice-terrace tile on a Paris day-event page, and a facilitator-graduation photo on a free email course page.",f:"Swap for subject-relevant images (1-jour…ts:76, free-5-day…ts:72).",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-desktop-01.jpg"},
+{s:"low",c:"images",p:"start-here, conquer-stress, stress2strength",v:"both",sec:"Testimonial photos (Hika, Cristina)",i:"Blurry foreground, eyes closed and forehead clipped. They look soft at about 540px wide.",f:"Use sharper portraits (202401-1/-2), or show them smaller.",img:"start-here-free-breathwork-masterclass-desktop-02.jpg"},
+{s:"low",c:"images",p:"contact",v:"both",sec:"A path of transformation",i:"A tight, soft crop: Alex’s face is cut at the top on mobile, and most of the frame is blurred blanket.",f:"Set object-position top or pick a sharper photo (contact.ts:34).",img:"contact-mobile-01.jpg"},
+{s:"medium",c:"images",p:"site-wide",v:"both",sec:"Low-resolution sources (measured)",i:"Some sources are smaller than the box they fill. The mobile home hero (529px wide) is shown at full phone height; the review photos in the marquee are 384×512; the 2023 flyers are 811px used as full-width heroes; the thank-you hero is 576px; Gianni is 400px.",f:"Export at least 1600px versions (heroes 2400px), or use these files only in small slots.",img:"home-mobile-00.jpg"},
+{s:"medium",c:"images",p:"home, retreat pages",v:"both",sec:"Wrong `sizes` for portrait crops",i:"Landscape photos are cropped into tall cards with object-cover, but `sizes` only counts card width. The browser downloads a file 2–3× too small: on the Find Your Path cards the effective density is 0.36×, so they are blurry.",f:"Use portrait-oriented images in tall cards, or widen sizes (e.g. 'sizes=\"(min-width:1024px) 900px, 160vw\"' for ProgramsScroller.tsx:93).",img:"home-desktop-01.jpg"},
+
+/* ---------- repeated images ---------- */
+{s:"medium",c:"images",p:"home",v:"both",sec:"The Lost Art of Being Human / Find Your Path",i:"The banana-leaf woman and the bw16 field group appear in the Manifesto collage and again as programme cards on the same page.",f:"Give the programme cards their own photos (ProgramsScroller.tsx:25, :33).",img:"home-desktop-01.jpg"},
+{s:"medium",c:"images",p:"home, about-breathingcold, breathwork-facilitator-training-bali",v:"both",sec:"Galleries / CTA backgrounds",i:"The ice-bath legs, banana-leaf woman, ice-bath group and pink-shirt Alex repeat across the three key pages. The FT gallery is almost entirely recycled.",f:"Use training-specific shots in FT.ts:95-105, and don’t reuse the home images on About.",img:"breathwork-facilitator-training-bali-desktop-02.jpg"},
+{s:"medium",c:"images",p:"breathwork-facilitator-training-bali, online, 4-day, limitedless, breathwork-online-course, contact",v:"both",sec:"Hero ↔ closing CTA",i:"The closing CTA reuses the page’s own hero photo, so the page opens and closes on the same image. The ice-bath crowd image closes both Online course and Contact.",f:"Choose a distinct, calmer CTA image for each page.",img:"breathwork-facilitator-training-bali-desktop-04.jpg"},
+{s:"high",c:"images",p:"breathwork_icebath_experience",v:"both",sec:"Gallery + Why this experience + CTA",i:"The river-group photo appears twice in the gallery and again as a full-height split; on mobile that is three times in a row. Two more images repeat as gallery tile + split, and gallery tile + CTA.",f:"Each photo should appear once per page (breathwork_icebath…ts:85/88/89/100/158).",img:"breathwork_icebath_experience-mobile-03.jpg"},
+{s:"high",c:"images",p:"7-day-nervous-system-and-breathwork-retreat-ubud-bali",v:"both",sec:"Gallery + Who this is for",i:"The waterfall is the gallery lead and also the split right below it (adjacent on mobile). The floor-breathwork photo, hero and rice terrace also repeat.",f:"Remove the repeats in 7-day…ts:81-88, :101, :176.",img:"7-day-nervous-system-and-breathwork-retreat-ubud-bali-mobile-04.jpg"},
+{s:"medium",c:"images",p:"1-jour-retraites-metamorphose-avec-alex-et-guy",v:"both",sec:"Hero + gallery + final CTA",i:"202602-21 is used three times on one page, and the hero crop cuts off the facilitator’s head.",f:"Keep it only in the hero (1-jour…ts:75, :171).",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-desktop-03.jpg"},
+{s:"medium",c:"images",p:"7-jours pages",v:"both",sec:"Tu n’es pas cassé + gallery + hero",i:"The polaroid collage appears three times (hero, split and gallery), and on mobile about 1000px of images stack with no text.",f:"Remove it from the gallery (7-jours…ts:88, margaux…ts:94).",img:"7-jours-retraites-metamorphose-margaux-alexandre-mobile-04.jpg"},
+{s:"medium",c:"images",p:"private_retreat",v:"both",sec:"Hero / A space of safety",i:"The hero photo is reused as a split image, cropped so a stranger’s hair fills the foreground. The gallery lead is reused as the CTA background.",f:"private_retreat.ts:89 and :161.",img:"private_retreat-desktop-02.jpg"},
+{s:"medium",c:"consistency",p:"breathwork_icebath_experience, 7-day, 4-day, limitedless",v:"both",sec:"First image after the hero",i:"The same man-on-a-mat photo is the first image after the hero on four retreat pages, so the pages feel interchangeable.",f:"Give each page a distinct image here.",img:"limitedless-2021-x-desktop-00.jpg"},
+{s:"medium",c:"images",p:"4-day-breathwork-retreat-bali",v:"mobile",sec:"Come home to yourself → Meet Alexandre",i:"Two consecutive full-width photos of Alex come right after a 6-image gallery, about 2000px of images in a row.",f:"Use a non-Alex image for the split (4-day…ts:88).",img:"4-day-breathwork-retreat-bali-mobile-03.jpg"},
+{s:"low",c:"images",p:"start-here, conquer-stress, stress2strength",v:"both",sec:"Galleries",i:"The same small photo set repeats across all three stress pages, and the raised-hands photo appears twice on start-here.",f:"Give each page its own set (start-here…ts:109).",img:"start-here-free-breathwork-masterclass-desktop-02.jpg"},
+
+/* ---------- alignment ---------- */
+{s:"medium",c:"alignment",p:"site-wide (every page with a Split section, plus home Meet Alexandre / Monday Ritual)",v:"desktop",sec:"Split sections",i:"Split text is padded from its half-column (lg:px-16 xl:px-20), so headings start about 16–30px inside the container edge every other section uses. The left edge jumps from section to section.",f:"Sections.tsx:29 and page.tsx:61: when the text is on the outer side, pad from the container gutter: lg:pl-[max(3rem,calc((100vw-88rem)/2+3rem))].",img:"breathwork-facilitator-training-bali-desktop-02.jpg"},
+{s:"medium",c:"alignment",p:"all pages (Footer)",v:"desktop",sec:"Footer brand column",i:"The logo, tagline and social icons have an extra xl:pl-10, so they sit about 32px in from the badges, copyright and every section above.",f:"Remove xl:pl-10 in Footer.tsx:53.",img:"home-desktop-03.jpg"},
+{s:"medium",c:"alignment",p:"does-breathwork-work-online, other blog posts",v:"desktop",sec:"Post hero vs body",i:"There are three left edges: nav (x≈50), title (x≈210, max-w-5xl) and body (x≈157, max-w-6xl).",f:"Use container-x max-w-6xl for the hero too ([slug]/page.tsx:285).",img:"does-breathwork-work-online-desktop-00.jpg"},
+{s:"medium",c:"bug",p:"home, online + all pages with Stats",v:"mobile",sec:"Stats band",i:"The flex-col-reverse cells align their content to the bottom, so a shorter label pushes its number down. Numbers in the same row sit about 20px apart vertically.",f:"Add justify-end to the cell (Stats.tsx:38), or use order utilities instead of col-reverse.",img:"home-mobile-03.jpg"},
+{s:"medium",c:"alignment",p:"graduates",v:"desktop",sec:"Find a facilitator near you",i:"26 people in 5 columns leave one person alone on the last row.",f:"Use lg:grid-cols-4, or work out a column count that avoids a 1-item row (Sections.tsx:352).",img:"graduates-desktop-02.jpg"},
+{s:"medium",c:"alignment",p:"private_retreat, breathwork_icebath_experience, 7-jours pages",v:"desktop",sec:"Features with 5 or 7 items",i:"The last card stretches 2 columns wide with one short line, which breaks the rhythm. Card 01 on private_retreat has no description.",f:"Centre a short last row instead of stretching it (Sections.tsx:78/93), and add text at private_retreat.ts:46.",img:"private_retreat-desktop-01.jpg"},
+{s:"medium",c:"alignment",p:"private_retreat, online, stress2strength, graduates",v:"desktop",sec:"Testimonials (CSS columns)",i:"columns-3 masonry gives ragged bottoms, holes (2/2/1), and a reading order that runs down the columns.",f:"Use a grid with items-stretch instead of columns (Sections.tsx:247).",img:"private_retreat-desktop-02.jpg"},
+{s:"low",c:"alignment",p:"breathwork_icebath_experience, 7-day, 7-jours pages, online",v:"desktop",sec:"7-item step grids (Day by day / Modules)",i:"Seven items in 4 columns leave an empty slot. Titles that wrap to 2 lines push their descriptions to different heights.",f:"Use a timeline for itineraries, and set min-h-[2lh] on step titles (Sections.tsx:134/170).",img:"7-day-nervous-system-and-breathwork-retreat-ubud-bali-desktop-01.jpg"},
+{s:"low",c:"alignment",p:"breathwork-facilitator-training-bali",v:"desktop",sec:"What makes this training different",i:"Two titles wrap and two don’t, so the descriptions start at different heights.",f:"Add min-h-[2lh] to the card h3 (Sections.tsx:71).",img:"breathwork-facilitator-training-bali-desktop-01.jpg"},
+{s:"low",c:"alignment",p:"home",v:"desktop",sec:"Voices – bottom review row",i:"The four cards stretch to the tallest (Sandra), leaving empty bottoms on the rest.",f:"Use items-start, or trim the Sandra quote (Voices.tsx:87).",img:"home-desktop-02.jpg"},
+{s:"low",c:"alignment",p:"home",v:"desktop",sec:"Manifesto pillars",i:"The pillar text is indented about 16px from the heading because the cards have no visible fill (bg-shell on bg-shell).",f:"Give the cards a fill (bg-white/60), or remove the padding (Manifesto.tsx:55).",img:"home-desktop-00.jpg"},
+{s:"low",c:"alignment",p:"breathwork-facilitator-training-bali, online",v:"desktop",sec:"Trainers",i:"Alexandre has no bio while the others do, the portrait styles vary (selfie, landscape, mid-action), and long names wrap so the roles don’t line up.",f:"Use a consistent portrait set and bios on both pages (FT.ts:131-135, online.ts).",img:"online-desktop-03.jpg"},
+{s:"low",c:"alignment",p:"blog",v:"desktop",sec:"Journal grid",i:"Only the featured card has an excerpt. The other cards stretch, so 1-line titles leave a large empty area underneath.",f:"Show a line-clamp-2 excerpt on every card, or remove flex-1 (PostCard.tsx:25).",img:"blog-desktop-01.jpg"},
+{s:"low",c:"alignment",p:"contact",v:"desktop",sec:"Let’s talk block",i:"The form card is much shorter than the info column, leaving a big empty area below it.",f:"Adding the message textarea will even this out, or use items-stretch.",img:"contact-desktop-00.jpg"},
+{s:"low",c:"alignment",p:"1-jour, 7-jours, stress2strength, private_retreat, breathwork_icebath",v:"desktop",sec:"Single-plan pricing card",i:"3–4 checklist items float vertically centred in a large empty navy half.",f:"Use content-start and an asymmetric md:grid-cols-[1.2fr_1fr] (Sections.tsx:390/402).",img:"7-jours-retraites-metamorphose-desktop-04.jpg"},
+{s:"medium",c:"consistency",p:"limitedless-2021-x",v:"desktop",sec:"Choose your path",i:"The big “price” slot holds “3 weeks”, “Online” or “US$185”, and only one of those is a price. A wrapped title shifts the figures out of line.",f:"Use real prices in every card and give the title a 2-line min-height (limitedless…ts:63-100, Sections.tsx:428).",img:"limitedless-2021-x-desktop-01.jpg"},
+
+/* ---------- spacing / congestion ---------- */
+{s:"medium",c:"congestion",p:"home",v:"both",sec:"Hero",i:"Four CTAs compete in the first viewport, plus the trust bar, rating and marquee. On mobile three stacked pills cover most of the photo.",f:"Keep one primary button and one text link (HomeHero.tsx:61-65).",img:"home-mobile-00.jpg"},
+{s:"medium",c:"congestion",p:"home",v:"desktop",sec:"Transformational Facilitator Training band",i:"Four chips, a 3-line heading and two CTAs crowd one block, and the heading runs past the dark part of the gradient onto lit faces.",f:"Cut to 2 chips, cap the heading width, and use via-abyss/80 (page.tsx:71).",img:"home-desktop-01.jpg"},
+{s:"medium",c:"spacing",p:"home",v:"desktop",sec:"Find Your Path",i:"The fixed 100svh height leaves about 100px of dead navy above and below the cards, and an empty left column.",f:"Use 100svh only while the section is pinned (ProgramsScroller.tsx:68).",img:"home-desktop-02.jpg"},
+{s:"medium",c:"spacing",p:"free-5-day, conquer-stress, stress2strength, live-breathwork, 7-jours margaux",v:"desktop",sec:"CTA bands without an image",i:"CtaBand always uses a full-screen min-height. Without an image that is a 370–400px flat navy slab with about 120px of dead space. It also merges with adjacent navy bands, creating about 1000px of solid navy.",f:"Apply the fill-height only when s.image is set, and add a compact variant for mid-page bands (Sections.tsx:529).",img:"stress2strength-desktop-03.jpg"},
+{s:"medium",c:"spacing",p:"about-breathingcold, breathwork-facilitator-training-bali, online",v:"both",sec:"Back-to-back same-tone sections",i:"The .section.tone-sand + .tone-sand rule sets padding-top to 0, so unrelated sections (“What people say”, “Specials”, “Pricing”) start about 55px under the previous cards and run together.",f:"Keep a reduced gap (padding-top: clamp(1.5rem,1rem+2vw,3rem)) in globals.css:115-117, or alternate tones.",img:"about-breathingcold-desktop-03.jpg"},
+{s:"medium",c:"congestion",p:"limitedless-2021-x, graduates, contact",v:"both",sec:"Hero facts repeated by stats",i:"The hero facts (534+, 40+, 7,345) are repeated in a stats band a screen later. On Contact, the H1 “Let’s talk” is followed by an H2 “Let’s talk” with the same copy.",f:"Remove the hero facts on these pages, and rename or drop the duplicate heading (ContactBlock.tsx:33).",img:"graduates-desktop-00.jpg"},
+{s:"medium",c:"congestion",p:"start-here, conquer-stress, free-5-day",v:"both",sec:"Final CTA + CTA labels",i:"The free lead-gen pages end with secondary CTAs that pull visitors toward paid offers. One action has five labels (“Start the course”, “Get free access”, “Get access”, “Sign up free”, “Start now”).",f:"Use one label and one goal, and remove the secondaries (start-here…ts:121, conquer…ts:130, free-5-day…ts:27/80).",img:"conquer-stress-through-breath-desktop-03.jpg"},
+{s:"medium",c:"congestion",p:"blog posts",v:"mobile",sec:"End of article",i:"Three CTA blocks follow each other (facilitator card, 3 tall related cards, CTA band) before the footer.",f:"Hide the aside below lg and render related posts as a compact list ([slug]/page.tsx:299).",img:"does-breathwork-work-online-mobile-05.jpg"},
+{s:"low",c:"congestion",p:"stress2strength",v:"both",sec:"Five numbered blocks",i:"Five 01–0N numbered blocks are stacked, two of them identical navy step bands, so the numbering loses meaning.",f:"Merge “What’s included” into pricing, and make “What you will gain” a bullet list.",img:"stress2strength-desktop-01.jpg"},
+{s:"low",c:"congestion",p:"breathwork_icebath_experience",v:"desktop",sec:"Hero facts",i:"Four cells, each with two data points, repeat the pricing and dates sections.",f:"Keep only Duration, Next date and Price.",img:"breathwork_icebath_experience-desktop-00.jpg"},
+{s:"low",c:"spacing",p:"blog",v:"both",sec:"Journal header → grid",i:"The grid starts only 32px below the dark band, while other pages use about 64px of section padding.",f:"Change pt-8 to pt-12 lg:pt-16 (blog/page.tsx:22).",img:"blog-desktop-00.jpg"},
+{s:"low",c:"spacing",p:"breathwork_icebath_experience, limitedless, breathwork-facilitator-training-bali",v:"desktop",sec:"Upcoming dates rows",i:"A fixed 4-column grid leaves a 600px gap when there is no note. Tiny tracked place labels and a column of identical “MORE INFO” outline buttons make it repetitive.",f:"Drop empty columns, use sentence-case place labels, and make each row a link (Sections.tsx:484).",img:"breathwork_icebath_experience-desktop-03.jpg"},
+
+/* ---------- typography / contrast ---------- */
+{s:"medium",c:"contrast",p:"home, private_retreat, 4-day, 7-jours, live-breathwork",v:"both",sec:"Hero headlines",i:"Thin (200) white uppercase H1s sit directly over faces in busy group photos, and the middle gradient stop is only abyss/25.",f:"Strengthen the gradient (via-abyss/50) or add a vignette behind the text, use weight 300 on photos, and add per-page object-position.",img:"private_retreat-mobile-00.jpg"},
+{s:"medium",c:"contrast",p:"breathwork_icebath_experience, limitedless, 4-day, bali/online-thank-you",v:"both",sec:"CTA band overlay",i:"The gradient fades to navy/40 exactly where the buttons are, so outline buttons sit on bright faces or on the hexagon strokes.",f:"Use a flatter overlay (from-abyss/90 via-navy/80 to-navy/65) and move the hexagon away from the buttons (Sections.tsx:524/527).",img:"breathwork_icebath_experience-mobile-06.jpg"},
+{s:"medium",c:"typography",p:"site-wide",v:"both",sec:"Micro labels",i:"Hero-fact labels, Monday Ritual labels and “Founder, BreathingCold” are 10.6px uppercase at 0.2em tracking in 70–75% tints. Buttons and “Join Online Session” are 11–12px. Together with uppercase headings, there are too many tracked caps to scan easily.",f:"Use a 12px minimum and text-mist at full opacity (PageHero.tsx:71, page.tsx:126). Make place and role labels sentence-case text-sm (Sections.tsx:301/486), and buttons at least 0.8rem.",img:"breathwork-facilitator-training-bali-desktop-00.jpg"},
+{s:"medium",c:"typography",p:"graduates",v:"both",sec:"Facilitator role tags",i:"26 blocks of uppercase, tracked, steel 12px text wrap to 3–4 lines, some starting with a lone “·”.",f:"Use sentence-case text-sm and put the location on its own line (Sections.tsx:368).",img:"graduates-desktop-01.jpg"},
+{s:"medium",c:"typography",p:"blog posts",v:"both",sec:"Body copy",i:"Poppins 300 makes a thin, grey, uniform column. text-wrap:pretty combined with hard <br>s produces 2–3 word ragged lines on mobile.",f:".prose-bc{font-weight:400}, 1.125rem on lg, and .prose-bc p{text-wrap:wrap} (globals.css:127).",img:"does-breathwork-work-online-desktop-01.jpg"},
+{s:"medium",c:"consistency",p:"home, about, FT, online",v:"both",sec:"Section heading styles",i:"Home mixes the uppercase .display style with sentence-case .heading, and the same titles (“Meet Alexandre”, “Lost art”) change style between pages.",f:"Use one rule: .display for hero and CTA titles, .heading for content (page.tsx:63, Manifesto.tsx:41).",img:"about-breathingcold-desktop-01.jpg"},
+{s:"low",c:"typography",p:"home",v:"desktop",sec:"Stats labels",i:"The label wraps with a widow (“us”), and mist/80 text at text-sm looks faint next to the 4.8rem numbers.",f:"Use text-balance and 0.95rem text-mist (Stats.tsx:39).",img:"home-desktop-02.jpg"},
+{s:"low",c:"typography",p:"blog",v:"both",sec:"Titles and naming",i:"The titles mix Title Case and sentence case, “Breathingcold” is spelled differently from “BreathingCold”, and the nav says “Blog” while the H1 says “Journal”. The /blog page also skips from H1 to H3.",f:"Normalise the titles in blog.json, rename the nav to Journal, and add a visually hidden h2 above the grid.",img:"blog-desktop-01.jpg"},
+{s:"low",c:"typography",p:"French pages",v:"both",sec:"Inclusive writing + tu/vous",i:"Four inclusive-writing styles are mixed (fatigué·e, fatiguée, fatigué.e, rentré(e)), and Alex’s bio switches to “vous”.",f:"Use the point médian throughout and “Viens comme tu es”.",img:"7-jours-retraites-metamorphose-margaux-alexandre-desktop-02.jpg"},
+{s:"low",c:"consistency",p:"French pages",v:"both",sec:"Shared chrome",i:"aria-labels (“Gallery”, “Play:”, “5 stars”), the header nav and the footer stay in English. The FAQ card always says “l’équipe d’Alexandre”.",f:"Pass lang to Gallery, VideoEmbed and Testimonials (Sections.tsx:548), and make the FAQ copy neutral (Faq.tsx:11-12).",img:"7-jours-retraites-metamorphose-desktop-03.jpg"},
+{s:"low",c:"typography",p:"1-jour + 7-jours",v:"mobile",sec:"FAQ",i:"“est-ce” breaks at its hyphen in a narrow question column.",f:"Use a non-breaking hyphen (U+2011) in the copy.",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-mobile-06.jpg"},
+{s:"low",c:"consistency",p:"start-here, conquer-stress",v:"both",sec:"Primary button colour",i:"Light-tone splits render the primary CTA as a navy pill, while every other primary button is ice blue.",f:"Use the ice variant for conversion CTAs regardless of tone (Sections.tsx:15/48).",img:"start-here-free-breathwork-masterclass-desktop-01.jpg"},
+{s:"low",c:"consistency",p:"stress2strength",v:"both",sec:"Hero + pricing",i:"The “instead of US$125” anchor is the same one the free courses use, and “I’M IN! SIGN ME UP” is shouty for the brand.",f:"Fix the anchor price and use “Join for US$28” (stress2strength.ts:21/24).",img:"stress2strength-desktop-00.jpg"},
+{s:"low",c:"consistency",p:"live-breathwork-authentic-relating-circling",v:"desktop",sec:"Join the experience",i:"The Wednesday card is styled as “featured”, but it is identical to Sunday apart from the time.",f:"Remove featured, or merge into one card with two time buttons.",img:"live-breathwork-authentic-relating-circling-desktop-02.jpg"},
+{s:"low",c:"consistency",p:"private_retreat, breathwork_icebath, live-breathwork",v:"both",sec:"Pricing title",i:"The same section is titled “Investment”, “Price” and “Join the experience” on different pages.",f:"Standardise on one title.",img:"breathwork_icebath_experience-desktop-03.jpg"},
+{s:"low",c:"consistency",p:"live-breathwork, 4-day",v:"desktop",sec:"Navy splits next to navy bands",i:"Navy-tone splits sit next to navy step and stat bands, so section boundaries disappear.",f:"Use the light tone (live…ts:78, 4-day…ts:78).",img:"4-day-breathwork-retreat-bali-desktop-01.jpg"},
+{s:"low",c:"consistency",p:"conquer-stress, start-here",v:"both",sec:"Meet Alexandre",i:"The same section uses two different patterns (navy split vs portrait card) on twin pages.",f:"Use the People pattern on both pages.",img:"conquer-stress-through-breath-desktop-02.jpg"},
+{s:"low",c:"consistency",p:"about, FT",v:"both",sec:"Loz testimonial",i:"Different quote text on the two pages, and the role line is missing on FT.",f:"Use one canonical quote that includes the role.",img:"breathwork-facilitator-training-bali-desktop-03.jpg"},
+{s:"low",c:"consistency",p:"about, FT",v:"desktop",sec:"Module overview / What we do",i:"An identical Steps-with-image layout, and a reused image, make the two pages feel templated.",f:"Render FT as a week-by-week timeline instead.",img:"breathwork-facilitator-training-bali-desktop-01.jpg"},
+{s:"low",c:"consistency",p:"all pages (Footer)",v:"both",sec:"Badges row",i:"The GPBA badge is a tiny 40px circle, while IBF sits in a large white pill.",f:"Give both the same treatment (Footer.tsx:116-118).",img:"blog-desktop-02.jpg"},
+{s:"low",c:"typography",p:"all pages (Footer)",v:"desktop",sec:"Footer link columns",i:"Links wrap (“Facilitator Training — / Online”), and date-only labels (“Nov 8/9 — Bali”) will go out of date.",f:"Rebalance the column widths (Footer.tsx:52) and label events by name in site.ts.",img:"graduates-desktop-03.jpg"},
+{s:"low",c:"bug",p:"home, about, FT",v:"both",sec:"alex-web.webp alt text",i:"The alt text says “in an ice bath” or “beside an ice bath”, but the photo shows him seated on a chest freezer, and the wording differs between pages.",f:"Use one accurate alt text everywhere.",img:"home-desktop-01.jpg"},
+{s:"low",c:"consistency",p:"the_facilitator_training_that_is_really_about_you",v:"both",sec:"Sign-off",i:"A WordPress leftover links to www.breathingcoldbali.com, the site the reader is already on.",f:"Remove it and add a proper author card.",img:"the_facilitator_training_that_is_really_about_you-desktop-03.jpg"},
+
+/* ---------- mobile ---------- */
+{s:"high",c:"mobile",p:"home",v:"mobile",sec:"Transformational Facilitator Training band",i:"“TRANSFORMATIONAL” at display size and 0.16em tracking is wider than 390px and gets clipped. The chips and paragraph also run to the screen edge.",f:"Add min-w-0 to the column, lower the clamp minimum, and use tracking-[0.08em] below sm (page.tsx:73/81).",img:"home-mobile-02.jpg"},
+{s:"medium",c:"mobile",p:"home, online, all retreat + French + stress pages",v:"mobile",sec:"FAQ",i:"The “Still have a question? / WhatsApp” card is hidden below lg, so mobile visitors, who use WhatsApp the most, lose the contact route.",f:"Render it after the list on mobile (Faq.tsx:35-37).",img:"online-mobile-08.jpg"},
+{s:"medium",c:"mobile",p:"FT, online, graduates, contact, breathwork-online-course, private_retreat, 4-day, conquer-stress",v:"mobile",sec:"Hero facts",i:"An odd number of facts in a 2-column grid leaves an empty frosted cell, and long values wrap mid-date.",f:"Add last:odd:col-span-2 to the fact cell (PageHero.tsx:68-70) and shorten the values.",img:"breathwork-facilitator-training-bali-mobile-00.jpg"},
+{s:"medium",c:"mobile",p:"about, graduates, 7-jours, start-here, conquer-stress, retreat pages",v:"mobile",sec:"Stats band",i:"Three stats in a 2-column grid leave the third alone on its own row, and two-line labels push the numbers out of line.",f:"Use grid-cols-3 with smaller numbers, or col-span-2 on the odd last item (Stats.tsx:36).",img:"graduates-mobile-00.jpg"},
+{s:"medium",c:"mobile",p:"FT, online",v:"mobile",sec:"Trainers",i:"In grid-cols-2 the odd last trainer is orphaned. Names and roles wrap 2–3 lines and bios become thin strips.",f:"Use a single column with a side thumbnail on mobile (Sections.tsx:352).",img:"breathwork-facilitator-training-bali-mobile-05.jpg"},
+{s:"medium",c:"mobile",p:"home",v:"mobile",sec:"Voices",i:"Two video cards plus six reviews stack to about 2,600px of near-identical white cards.",f:"Use a snap carousel or show 3 reviews plus a “Read all 266” link (Voices.tsx:78-93).",img:"home-mobile-05.jpg"},
+{s:"medium",c:"mobile",p:"breathwork-online-course, private_retreat, breathwork_icebath, 7-day",v:"mobile",sec:"Steps / Features",i:"Each step has a text-5xl number and gap-y-10, so 12 steps take about 2,700px. Pages reach about 9 screens tall.",f:"Put the number inline (text-3xl) and use gap-y-6 below sm (Sections.tsx:155/170), or use an accordion.",img:"breathwork-online-course-mobile-03.jpg"},
+{s:"medium",c:"mobile",p:"breathwork_icebath, 7-day, live-breathwork, 4-day",v:"mobile",sec:"Gallery followed by a split",i:"The split image always renders above its text, so 5–7 photos stack with no text in between.",f:"Add an imageLastOnMobile option (Sections.tsx:25), or reorder the sections.",img:"breathwork_icebath_experience-mobile-03.jpg"},
+{s:"medium",c:"mobile",p:"blog",v:"mobile",sec:"Journal grid",i:"24 posts as full-width cards make the page about 9,000px tall, with no categories or pagination.",f:"Use a compact thumbnail-and-title list on mobile, or paginate at 9 posts.",img:"blog-mobile-03.jpg"},
+{s:"medium",c:"mobile",p:"all pages (Footer)",v:"mobile",sec:"Footer",i:"A single column of four link lists is about 1,350px tall. Links are about 24px apart (under the 44px minimum tap height) over a bright mountain photo and hexagon pattern.",f:"Use grid-cols-2 from the base size, py-1.5 block links, and lower the image and hexagon opacity on mobile (Footer.tsx:21/36/48/52).",img:"home-mobile-06.jpg"},
+{s:"low",c:"mobile",p:"home",v:"mobile",sec:"Find Your Path cards",i:"Card 01 snaps flush to the screen edge, while the heading sits at the 18px gutter.",f:"Add scroll-pl-4 sm:scroll-pl-8 to the track.",img:"home-mobile-02.jpg"},
+{s:"low",c:"mobile",p:"home",v:"mobile",sec:"Monday Ritual",i:"“18:00 Bali · 12:00 CET” wraps awkwardly in a narrow cell.",f:"Use grid-cols-1 sm:grid-cols-3 (page.tsx:126).",img:"home-mobile-05.jpg"},
+{s:"low",c:"mobile",p:"1-jour, 7-jours margaux",v:"mobile",sec:"Vos guides",i:"Two full-width 4:5 portraits make about 1,400px that is mostly photo.",f:"Use a thumbnail beside the text on mobile (Sections.tsx:319).",img:"1-jour-retraites-metamorphose-avec-alex-et-guy-mobile-04.jpg"},
+{s:"low",c:"mobile",p:"live-breathwork",v:"mobile",sec:"Gallery",i:"The odd last tile spans 2 columns and crops a portrait into a strip.",f:"Span only for landscape images, or add a 5th image (Sections.tsx:197).",img:"live-breathwork-authentic-relating-circling-mobile-02.jpg"},
+{s:"low",c:"mobile",p:"retreat pages",v:"mobile",sec:"Stacked CTAs",i:"Stacked buttons have different widths, leaving a ragged right edge.",f:"Make stacked buttons full width below sm (PageHero.tsx:57, Sections.tsx:534).",img:"live-breathwork-authentic-relating-circling-mobile-00.jpg"},
+{s:"low",c:"mobile",p:"graduates",v:"mobile",sec:"Facilitator list",i:"About 4,000px of scrolling with no filter, and wrapping names push tags out of line.",f:"Add a country filter and make the names text-base leading-tight.",img:"graduates-mobile-01.jpg"},
+{s:"low",c:"spacing",p:"online",v:"mobile",sec:"Who this is for → Pricing",i:"Two sand sections in a row read as one block.",f:"Use a light tone for the split, or add a border.",img:"online-mobile-07.jpg"},
+
+/* ---------- thin pages ---------- */
+{s:"medium",c:"consistency",p:"free-5-day-breathwork-online-course",v:"both",sec:"Whole page",i:"The actual sign-up destination is the weakest page: no testimonials, stats or bio, no inline form, and two identical 01–03 blocks.",f:"Add testimonials and Meet Alexandre, embed the form, and turn “What’s included” into a checklist.",img:"free-5-day-breathwork-online-course-desktop-00.jpg"},
+{s:"medium",c:"consistency",p:"7-day-nervous-system-and-breathwork-retreat-ubud-bali",v:"both",sec:"Missing Price / Dates",i:"The highest-priced retreat (US$2,222) has no pricing card or dates list.",f:"Add pricing and dates sections before the FAQ.",img:"7-day-nervous-system-and-breathwork-retreat-ubud-bali-desktop-04.jpg"},
+{s:"medium",c:"consistency",p:"404",v:"both",sec:"“Take a breath”",i:"The 404 page never says “not found” and is an empty band with two buttons. On mobile the footer is taller than the content.",f:"Add a “404 · Page not found” label, a photo, and three key destination cards (not-found.tsx).",img:"this-page-does-not-exist-desktop-00.jpg"},
+{s:"low",c:"congestion",p:"bali-thank-you, online-thank-you",v:"both",sec:"Next steps",i:"The primary action is a generic “Go to home”, and the Bali page upsells facilitator training to someone who just booked it. There is no prep information.",f:"Make the primary action “Join the WhatsApp group” or “Add to calendar”, and add a prep FAQ.",img:"online-thank-you-desktop-00.jpg"},
+
+/* ---------- performance ---------- */
+{s:"high",c:"performance",p:"site-wide",v:"both",sec:"public/ images",i:"118 MB of images, including 4–8 MB PNGs and 20.9 MB of images no page used.",f:"Done: 138 images converted to WebP and capped at 1920px, unused files archived. public/ is now 18 MB.",img:"",fixed:true},
+{s:"high",c:"bug",p:"blog posts",v:"both",sec:"Inline images",i:"52 inline images were WordPress lazy-load placeholders (a 1×1 blank SVG src) and never displayed.",f:"Done: rewritten to real <img> tags with width/height, loading=lazy and decoding=async.",img:"",fixed:true},
+{s:"medium",c:"performance",p:"site-wide",v:"both",sec:"JavaScript",i:"Lenis, GSAP and ScrollTrigger are loaded on every page through SmoothScroll in the root layout, alongside framer-motion. That is two animation libraries, and the largest client chunks are 110–230 KB.",f:"Load GSAP only on the home page (dynamic import in Manifesto and ProgramsScroller), or move those effects to framer-motion and drop GSAP. Consider removing Lenis.",img:""},
+{s:"low",c:"performance",p:"site-wide",v:"both",sec:"Fonts",i:"Five Poppins weights × latin + latin-ext ≈ 300 KB of font files.",f:"Remove weight 600 (barely used) and latin-ext unless French or other accented pages need it (layout.tsx:12).",img:""},
+{s:"low",c:"performance",p:"site-wide",v:"both",sec:"Vercel image optimisation",i:"Each source image produces many derived widths. On the Hobby plan, image transformations are metered.",f:"Set images.deviceSizes to [640, 828, 1200, 1920] and imageSizes to [64, 128, 384] in next.config.ts.",img:""},
+];
+
+// Status after the fix pass (19 Oct 2026). Everything not listed here was fixed in code/content.
+const OPEN={
+ "Let’s talk – Email":"Still open — needs the correct public address from you (src/content/site.ts, contact.email). The contact form itself is fixed.",
+ "Trainers|alignment":"Layout, bios and shared portraits fixed. Jonathan’s and Pau’s photos still need proper head-and-shoulders portraits.",
+ "Elisabeth Bohler":"Still open — needs a front-facing headshot.",
+ "Gianni (grid) + “From the training room to the world”":"Split now uses a sharp group photo. Gianni’s directory portrait still needs a higher-resolution file.",
+ "Vos guides – Margaux":"Crop now keeps her face and drops the watch; a real headshot would still be better.",
+ "Next steps":"CTAs fixed (WhatsApp first, no upsell). Prep content (what to bring, transfers) needs your input.",
+ "Titles and naming":"Brand spelling, nav label (Journal) and heading order fixed. Older post titles still mix Title Case and sentence case.",
+ "Journal grid|images":"Text-graphic, collage and screenshot covers replaced. A few older posts keep apt stock photos.",
+ "Hero + pricing":"CTA fixed (“Join for US$28”). The “instead of US$125” anchor needs the real list price from you.",
+ "Video sections and video testimonials":"Sharper thumbnails (1280px with fallback), smaller play button, and real posters on 6 videos. The two homepage video testimonials still show YouTube title art until you supply poster stills.",
+ "Low-resolution sources (measured)":"Low-res heroes, cards and galleries replaced with ≥1280px photos. Review-photo marquee and some directory portraits remain small at source.",
+ "Whole page|free-5-day":"Testimonials added, duplicate CTAs removed, single label. An inline sign-up form needs your MailerLite form embed.",
+ "Places disponibles":"Both pages now read one shared value (METAMORPHOSE_SPOTS in src/content/site.ts) — confirm the real number.",
+ "Facilitator list":"Names/roles fixed; a country filter was not added.",
+ "Module overview / What we do":"FT now uses its own teaching photo; the layouts are still the same template.",
+ "Hero, L’investissement, final CTA":"Booking buttons now open WhatsApp with a prefilled booking message. Swap in a checkout link when one exists.",
+};
+const openNote=f=>OPEN[f.sec]??OPEN[f.sec+"|"+f.c]??Object.entries(OPEN).find(([k])=>k.includes("|")&&k.split("|")[0]===f.sec&&f.p.includes(k.split("|")[1]))?.[1];
+const sevOrder={high:0,medium:1,low:2};
+F.sort((a,b)=>sevOrder[a.s]-sevOrder[b.s]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// KPIs
+const n=k=>F.filter(f=>f.s===k).length;
+const pagesN=25;
+const openN=F.filter(f=>openNote(f)).length;
+$("#kpis").innerHTML=[
+ ["",F.length,"findings"],["ok",F.length-openN,"fixed"],["med",openN,"partly open — need your input"],["high",n("high"),"high severity"],["med",n("medium"),"medium"],["low",n("low"),"low"],
+ ["ok","118→18 MB","public/ size after optimisation"],["",pagesN+" × 2","pages × viewports reviewed"]
+].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join("");
+
+// filters
+const cats=[...new Set(F.map(f=>f.c))].sort();
+cats.forEach(c=>$("#cat").insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`));
+const pageKeys=["home","about","breathwork-facilitator-training-bali","online","breathwork-online-course","graduates","contact","blog","private_retreat","breathwork_icebath_experience","7-day","4-day","live-breathwork","limitedless","1-jour","7-jours","start-here","free-5-day","conquer-stress","stress2strength","thank-you","404","Footer","site-wide"];
+pageKeys.forEach(p=>$("#page").insertAdjacentHTML("beforeend",`<option>${esc(p)}</option>`));
+const sev=new Set(["high","medium","low"]);
+$("#sevChips").innerHTML=["high","medium","low"].map(s=>`<button class="chip" type="button" aria-pressed="true" data-s="${s}">${s}</button>`).join("");
+$("#sevChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset.s;sev.has(s)?sev.delete(s):sev.add(s);b.setAttribute("aria-pressed",sev.has(s));render();});
+["#q","#cat","#page"].forEach(id=>$(id).addEventListener("input",render));
+
+function render(){
+  const q=$("#q").value.toLowerCase().trim(),c=$("#cat").value,p=$("#page").value.toLowerCase();
+  const rows=F.filter(f=>sev.has(f.s)&&(!c||f.c===c)&&(!p||f.p.toLowerCase().includes(p)||(p==="site-wide"&&/site-wide|all pages/i.test(f.p)))&&(!q||[f.p,f.sec,f.i,f.f,f.c].join(" ").toLowerCase().includes(q)));
+  $("#count").textContent=`${rows.length} of ${F.length}`;
+  $("#list").innerHTML=rows.map(f=>`
+  <article class="f ${f.s}">
+    <div class="tags"><span class="tag ${f.s}">${f.s}</span><span class="tag">${esc(f.c)}</span><span class="tag">${esc(f.v)}</span>${openNote(f)?'<span class="tag open">needs you</span>':'<span class="tag fixed">fixed</span>'}</div>
+    <div class="body">
+      <h3>${esc(f.sec)}</h3>
+      <div class="pages">${esc(f.p)}</div>
+      <p>${esc(f.i)}</p>
+      <div class="fix"><b>Fix:</b> ${esc(f.f)}</div>
+      ${openNote(f)?`<div class="note">${esc(openNote(f))}</div>`:""}
+    </div>
+    ${f.img?`<div class="thumb"><button type="button" data-img="screenshots/${esc(f.img)}" aria-label="Enlarge screenshot ${esc(f.img)}"><img loading="lazy" src="screenshots/${esc(f.img)}" alt=""></button><small>${esc(f.img)}</small></div>`:""}
+  </article>`).join("");
+}
+render();
+
+// lightbox
+const lb=$("#lb");
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-img]");if(!b)return;$("#lbImg").src=b.dataset.img;lb.showModal();});
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close();});
+
+// theme toggle
+const root=document.documentElement;
+try{const t=localStorage.getItem("audit-theme");if(t)root.dataset.theme=t;}catch(e){}
+$("#themeBtn").addEventListener("click",()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("audit-theme",root.dataset.theme);}catch(e){}});
+</script>
+</body>
+</html>
